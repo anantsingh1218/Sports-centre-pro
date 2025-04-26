@@ -552,22 +552,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
   
-  app.get(`${apiPrefix}/attendance/:id`, async (req, res) => {
+  // Get students for attendance by sport
+  app.get(`${apiPrefix}/attendance/students/:sportId`, async (req, res) => {
     try {
-      const id = parseInt(req.params.id);
-      if (isNaN(id)) {
-        return res.status(400).json({ error: "Invalid attendance ID" });
+      const sportId = parseInt(req.params.sportId);
+      if (isNaN(sportId)) {
+        return res.status(400).json({ error: "Invalid sport ID" });
       }
       
-      const attendance = await storage.getAttendanceById(id);
-      if (!attendance) {
-        return res.status(404).json({ error: "Attendance record not found" });
-      }
-      
-      return res.json(attendance);
+      const students = await storage.getStudentsForAttendance(sportId);
+      return res.json(students);
     } catch (error) {
-      console.error("Error getting attendance record:", error);
-      return res.status(500).json({ error: "Failed to get attendance record" });
+      console.error("Error getting students for attendance:", error);
+      return res.status(500).json({ error: "Failed to get students for attendance" });
     }
   });
   
@@ -626,24 +623,62 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
   
+  app.get(`${apiPrefix}/attendance/:id`, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      if (isNaN(id)) {
+        return res.status(400).json({ error: "Invalid attendance ID" });
+      }
+      
+      const attendance = await storage.getAttendanceById(id);
+      if (!attendance) {
+        return res.status(404).json({ error: "Attendance record not found" });
+      }
+      
+      return res.json(attendance);
+    } catch (error) {
+      console.error("Error getting attendance record:", error);
+      return res.status(500).json({ error: "Failed to get attendance record" });
+    }
+  });
+  
   app.post(`${apiPrefix}/attendance`, async (req, res) => {
     try {
-      const attendanceData = schema.attendanceInsertSchema.parse(req.body);
+      // Log the incoming request body
+      console.log("Attendance request body:", req.body);
       
-      // Create the attendance record with properly typed data
+      // Manually validate the required fields instead of using schema directly
+      const { studentId, sportId, status, notes } = req.body;
+      
+      if (!studentId || !sportId || !status) {
+        return res.status(400).json({
+          error: "Missing required fields",
+          details: "studentId, sportId and status are required"
+        });
+      }
+      
+      // Convert IDs to numbers
+      const parsedStudentId = parseInt(studentId);
+      const parsedSportId = parseInt(sportId);
+      
+      if (isNaN(parsedStudentId) || isNaN(parsedSportId)) {
+        return res.status(400).json({
+          error: "Invalid ID format",
+          details: "studentId and sportId must be valid numbers"
+        });
+      }
+      
+      // Create the attendance record
       const attendance = await storage.createAttendance({
-        studentId: attendanceData.studentId,
-        sportId: attendanceData.sportId,
+        studentId: parsedStudentId,
+        sportId: parsedSportId,
         date: new Date(), // Use current date as default
-        status: attendanceData.status,
-        notes: attendanceData.notes
+        status: status,
+        notes: notes || null
       });
       
       return res.status(201).json(attendance);
     } catch (error) {
-      if (error instanceof z.ZodError) {
-        return res.status(400).json({ errors: error.errors });
-      }
       console.error("Error creating attendance record:", error);
       return res.status(500).json({ error: "Failed to create attendance record" });
     }
@@ -686,22 +721,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error deleting attendance record:", error);
       return res.status(500).json({ error: "Failed to delete attendance record" });
-    }
-  });
-  
-  // Get students for attendance by sport
-  app.get(`${apiPrefix}/attendance/students/:sportId`, async (req, res) => {
-    try {
-      const sportId = parseInt(req.params.sportId);
-      if (isNaN(sportId)) {
-        return res.status(400).json({ error: "Invalid sport ID" });
-      }
-      
-      const students = await storage.getStudentsForAttendance(sportId);
-      return res.json(students);
-    } catch (error) {
-      console.error("Error getting students for attendance:", error);
-      return res.status(500).json({ error: "Failed to get students for attendance" });
     }
   });
 
