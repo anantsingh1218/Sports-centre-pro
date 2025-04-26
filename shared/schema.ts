@@ -7,6 +7,7 @@ import { z } from "zod";
 export const genderEnum = pgEnum('gender', ['male', 'female', 'other', 'prefer-not-to-say']);
 export const membershipTypeEnum = pgEnum('membership_type', ['standard', 'premium', 'elite']);
 export const paymentStatusEnum = pgEnum('payment_status', ['paid', 'pending', 'unpaid']);
+export const attendanceStatusEnum = pgEnum('attendance_status', ['present', 'absent', 'late', 'excused']);
 
 // Users
 export const users = pgTable("users", {
@@ -55,13 +56,27 @@ export const registrations = pgTable("registrations", {
   termsAccepted: boolean("terms_accepted").default(false).notNull(),
 });
 
+// Attendance
+export const attendance = pgTable("attendance", {
+  id: serial("id").primaryKey(),
+  studentId: integer("student_id").notNull().references(() => students.id),
+  sportId: integer("sport_id").notNull().references(() => sports.id),
+  date: timestamp("date").notNull().defaultNow(),
+  status: attendanceStatusEnum("status").default("present").notNull(),
+  notes: text("notes"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 // Relations
 export const sportsRelations = relations(sports, ({ many }) => ({
   registrations: many(registrations),
+  attendance: many(attendance),
 }));
 
 export const studentsRelations = relations(students, ({ many }) => ({
   registrations: many(registrations),
+  attendance: many(attendance),
 }));
 
 export const registrationsRelations = relations(registrations, ({ one }) => ({
@@ -71,6 +86,17 @@ export const registrationsRelations = relations(registrations, ({ one }) => ({
   }),
   sport: one(sports, {
     fields: [registrations.sportId],
+    references: [sports.id],
+  }),
+}));
+
+export const attendanceRelations = relations(attendance, ({ one }) => ({
+  student: one(students, {
+    fields: [attendance.studentId],
+    references: [students.id],
+  }),
+  sport: one(sports, {
+    fields: [attendance.sportId],
     references: [sports.id],
   }),
 }));
@@ -105,6 +131,13 @@ export const registrationsInsertSchema = createInsertSchema(registrations, {
 });
 export type RegistrationInsert = z.infer<typeof registrationsInsertSchema>;
 export type Registration = typeof registrations.$inferSelect;
+
+export const attendanceInsertSchema = createInsertSchema(attendance, {
+  studentId: (schema) => schema.positive("Student ID must be positive"),
+  sportId: (schema) => schema.positive("Sport ID must be positive"),
+});
+export type AttendanceInsert = z.infer<typeof attendanceInsertSchema>;
+export type Attendance = typeof attendance.$inferSelect;
 
 // Custom schemas for forms
 export const studentRegistrationSchema = z.object({
