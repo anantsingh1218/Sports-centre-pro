@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { GradientButton } from "@/components/ui/gradient-button";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
@@ -100,8 +101,9 @@ export default function Registration() {
       title="New Student Registration"
       subtitle="Register a new student for sports activities"
     >
-      <Card>
-        <CardContent className="pt-6">
+      <Card className="border-none shadow-md overflow-hidden">
+        <div className="h-2 bg-gradient-to-r from-primary-400 via-purple-500 to-primary-600"></div>
+        <CardContent className="pt-6 bg-gradient-to-b from-white to-slate-50">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)}>
               <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -110,9 +112,13 @@ export default function Registration() {
                   name="firstName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>First Name</FormLabel>
+                      <FormLabel className="text-slate-700">First Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="Enter first name" {...field} />
+                        <Input 
+                          placeholder="Enter first name" 
+                          {...field} 
+                          className="border-slate-200 focus-visible:ring-primary-500"
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -124,9 +130,13 @@ export default function Registration() {
                   name="lastName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Last Name</FormLabel>
+                      <FormLabel className="text-slate-700">Last Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="Enter last name" {...field} />
+                        <Input 
+                          placeholder="Enter last name" 
+                          {...field} 
+                          className="border-slate-200 focus-visible:ring-primary-500"
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -138,9 +148,13 @@ export default function Registration() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Email Address</FormLabel>
+                      <FormLabel className="text-slate-700">Email Address</FormLabel>
                       <FormControl>
-                        <Input placeholder="student@example.com" {...field} />
+                        <Input 
+                          placeholder="student@example.com" 
+                          {...field} 
+                          className="border-slate-200 focus-visible:ring-primary-500"
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -152,9 +166,13 @@ export default function Registration() {
                   name="phone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Phone Number</FormLabel>
+                      <FormLabel className="text-slate-700">Phone Number</FormLabel>
                       <FormControl>
-                        <Input placeholder="(123) 456-7890" {...field} />
+                        <Input 
+                          placeholder="(123) 456-7890" 
+                          {...field} 
+                          className="border-slate-200 focus-visible:ring-primary-500"
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -166,9 +184,13 @@ export default function Registration() {
                   name="dateOfBirth"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Date of Birth</FormLabel>
+                      <FormLabel className="text-slate-700">Date of Birth</FormLabel>
                       <FormControl>
-                        <Input type="date" {...field} />
+                        <Input 
+                          type="date" 
+                          {...field} 
+                          className="border-slate-200 focus-visible:ring-primary-500"
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -180,13 +202,13 @@ export default function Registration() {
                   name="gender"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Gender</FormLabel>
+                      <FormLabel className="text-slate-700">Gender</FormLabel>
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
                       >
                         <FormControl>
-                          <SelectTrigger>
+                          <SelectTrigger className="border-slate-200 focus-visible:ring-primary-500">
                             <SelectValue placeholder="Select gender" />
                           </SelectTrigger>
                         </FormControl>
@@ -209,13 +231,13 @@ export default function Registration() {
                   name="sportId"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Sport</FormLabel>
+                      <FormLabel className="text-slate-700">Sport</FormLabel>
                       <Select
                         onValueChange={(value) => field.onChange(parseInt(value))}
                         defaultValue={field.value?.toString()}
                       >
                         <FormControl>
-                          <SelectTrigger>
+                          <SelectTrigger className="border-slate-200 focus-visible:ring-primary-500">
                             <SelectValue placeholder="Select sport" />
                           </SelectTrigger>
                         </FormControl>
@@ -244,13 +266,13 @@ export default function Registration() {
                   name="membershipType"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Membership Type</FormLabel>
+                      <FormLabel className="text-slate-700">Membership Type</FormLabel>
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
                       >
                         <FormControl>
-                          <SelectTrigger>
+                          <SelectTrigger className="border-slate-200 focus-visible:ring-primary-500">
                             <SelectValue placeholder="Select membership" />
                           </SelectTrigger>
                         </FormControl>
@@ -276,9 +298,13 @@ export default function Registration() {
                   name="startDate"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Start Date</FormLabel>
+                      <FormLabel className="text-slate-700">Start Date</FormLabel>
                       <FormControl>
-                        <Input type="date" {...field} />
+                        <Input 
+                          type="date" 
+                          {...field} 
+                          className="border-slate-200 focus-visible:ring-primary-500"
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -290,11 +316,12 @@ export default function Registration() {
                   name="guardianName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Parent/Guardian Name (If Minor)</FormLabel>
+                      <FormLabel className="text-slate-700">Parent/Guardian Name (If Minor)</FormLabel>
                       <FormControl>
                         <Input
                           placeholder="Parent/Guardian name"
                           {...field}
+                          className="border-slate-200 focus-visible:ring-primary-500"
                         />
                       </FormControl>
                       <FormMessage />
@@ -309,13 +336,13 @@ export default function Registration() {
                   name="medicalInfo"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>
+                      <FormLabel className="text-slate-700">
                         Medical Information / Special Requirements
                       </FormLabel>
                       <FormControl>
                         <Textarea
                           placeholder="Enter any medical conditions or special requirements"
-                          className="min-h-[100px]"
+                          className="min-h-[100px] border-slate-200 focus-visible:ring-primary-500"
                           {...field}
                         />
                       </FormControl>
@@ -335,10 +362,11 @@ export default function Registration() {
                         <Checkbox
                           checked={field.value}
                           onCheckedChange={field.onChange}
+                          className="border-slate-300 data-[state=checked]:bg-primary-500 data-[state=checked]:border-primary-500"
                         />
                       </FormControl>
                       <div className="space-y-1 leading-none">
-                        <FormLabel>
+                        <FormLabel className="text-slate-700">
                           I agree to the terms and conditions
                         </FormLabel>
                       </div>
@@ -348,18 +376,21 @@ export default function Registration() {
                 />
 
                 <div className="flex flex-col space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4">
-                  <Button
+                  <GradientButton
                     type="submit"
                     disabled={registerMutation.isPending}
+                    gradientFrom="from-primary-500"
+                    gradientTo="to-primary-700"
                   >
                     {registerMutation.isPending
                       ? "Registering..."
                       : "Register Student"}
-                  </Button>
+                  </GradientButton>
                   <Button
                     type="button"
                     variant="outline"
                     onClick={handleClearForm}
+                    className="border-slate-200 hover:bg-slate-50"
                   >
                     Clear Form
                   </Button>

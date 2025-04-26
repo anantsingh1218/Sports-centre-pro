@@ -27,28 +27,42 @@ export default function Dashboard() {
   const [selectedMonth, setSelectedMonth] = useState<string>("All Months");
   const [selectedSport, setSelectedSport] = useState<string>("All Sports");
 
+  interface DashboardStats {
+    totalStudents: number;
+    activeSports: number;
+    monthlyRevenue: number;
+    newRegistrations: number;
+  }
+
   // Fetch dashboard stats
-  const { data: stats, isLoading: statsLoading } = useQuery({
+  const { data: stats = { totalStudents: 0, activeSports: 0, monthlyRevenue: 0, newRegistrations: 0 }, 
+         isLoading: statsLoading } = useQuery<DashboardStats>({
     queryKey: ["/api/dashboard/stats"],
   });
 
   // Fetch sports
-  const { data: sports, isLoading: sportsLoading } = useQuery({
+  const { data: sports = [], isLoading: sportsLoading } = useQuery<Sport[]>({
     queryKey: ["/api/sports"],
   });
 
+  interface StudentsPerSport {
+    sportId: number;
+    sportName: string;
+    count: number;
+  }
+
   // Fetch students per sport
-  const { data: studentsPerSport, isLoading: studentsPerSportLoading } = useQuery({
+  const { data: studentsPerSport = [], isLoading: studentsPerSportLoading } = useQuery<StudentsPerSport[]>({
     queryKey: ["/api/dashboard/students-per-sport"],
   });
 
   // Fetch registrations with filters
-  const { data: registrations, isLoading: registrationsLoading } = useQuery({
+  const { data: registrations = [], isLoading: registrationsLoading } = useQuery<Registration[]>({
     queryKey: [
       "/api/registrations",
       selectedMonth !== "All Months" ? selectedMonth : undefined,
       selectedSport !== "All Sports" ? 
-        sports?.find((s: Sport) => s.name === selectedSport)?.id : undefined
+        sports.find((s: Sport) => s.name === selectedSport)?.id : undefined
     ],
   });
 
@@ -218,12 +232,12 @@ export default function Dashboard() {
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {sports?.map((sport: Sport & { scheduleDays?: string, scheduleTime?: string }) => (
+            {sports?.map((sport: Sport) => (
               <SportCard
                 key={sport.id}
                 id={sport.id}
                 name={sport.name}
-                schedule={`${sport.scheduleDays || ''} • ${sport.scheduleTime || ''}`}
+                schedule={`${sport.scheduleDays ? sport.scheduleDays : ''} • ${sport.scheduleTime ? sport.scheduleTime : ''}`}
                 imageUrl={sport.imageUrl || ''}
                 studentCount={getSportStudentCount(sport.id)}
                 monthlyFee={sport.monthlyFee}
