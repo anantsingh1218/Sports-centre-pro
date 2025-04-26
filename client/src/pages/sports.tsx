@@ -51,7 +51,8 @@ export default function Sports() {
   });
 
   const handleViewSportDetails = (id: number) => {
-    navigate(`/sports/${id}`);
+    // Navigate to registration page with sport ID pre-selected
+    navigate(`/registration?sportId=${id}`);
   };
 
   const getSportStudentCount = (sportId: number) => {

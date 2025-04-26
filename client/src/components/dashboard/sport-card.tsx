@@ -217,8 +217,8 @@ export default function SportCard({
           <GradientButton 
             size="sm" 
             className="h-8 text-xs" 
-            gradientFrom={gradientFrom.replace('from-', 'from-')} 
-            gradientTo={gradientTo.replace('to-', 'to-')}
+            gradientFrom="from-purple-500" 
+            gradientTo="to-pink-500"
             onClick={() => onViewDetails(id)}
           >
             Enroll Now

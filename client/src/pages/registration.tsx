@@ -2,6 +2,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import { studentRegistrationSchema, type StudentRegistrationForm, type Sport } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
 import MainLayout from "@/components/layout/main-layout";
@@ -32,6 +33,13 @@ import { apiRequest } from "@/lib/queryClient";
 export default function Registration() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const [location] = useLocation();
+  
+  // Extract sportId from the URL
+  // This uses a simple string matching approach instead of URLSearchParams
+  const sportIdFromUrl = location.includes("sportId=") 
+    ? location.split("sportId=")[1].split("&")[0] 
+    : null;
 
   // Fetch sports list
   const { data: sports = [], isLoading: sportsLoading } = useQuery<Sport[]>({
@@ -47,7 +55,7 @@ export default function Registration() {
       phone: "",
       dateOfBirth: "",
       gender: undefined,
-      sportId: undefined,
+      sportId: sportIdFromUrl ? parseInt(sportIdFromUrl) : undefined,
       membershipType: undefined,
       startDate: new Date().toISOString().split("T")[0],
       guardianName: "",
