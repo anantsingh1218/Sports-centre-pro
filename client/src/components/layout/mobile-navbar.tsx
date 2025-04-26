@@ -32,14 +32,14 @@ export default function MobileNavbar() {
   const [location] = useLocation();
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-10 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 md:hidden">
+    <div className="fixed top-0 left-0 right-0 z-20 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 md:hidden">
       <div className="flex items-center">
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger className="text-slate-500 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2">
             <span className="sr-only">Open navigation</span>
             <Menu className="h-6 w-6" />
           </SheetTrigger>
-          <SheetContent side="left" className="w-64 p-0 bg-sidebar-background">
+          <SheetContent side="left" className="w-64 p-0 bg-sidebar-background z-30">
             <div className="flex h-16 items-center px-4 border-b border-sidebar-border">
               <h1 className="text-xl font-bold text-white">Sports Centre</h1>
             </div>

@@ -24,8 +24,8 @@ export default function Sidebar() {
   const [location] = useLocation();
 
   return (
-    <div className="hidden md:flex md:w-64 md:flex-col">
-      <div className="flex flex-col flex-grow pt-5 overflow-y-auto bg-sidebar-background">
+    <div className="fixed h-full md:static md:flex md:w-64 md:flex-col">
+      <div className="flex flex-col flex-grow pt-5 overflow-y-auto bg-sidebar-background w-64 h-full">
         <div className="flex items-center flex-shrink-0 px-4">
           <h1 className="text-xl font-bold text-white">Sports Centre</h1>
         </div>

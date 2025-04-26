@@ -120,4 +120,11 @@
   .stats-card-icon {
     @apply p-2 rounded-md;
   }
+  
+  /* Hide sidebar on small screens but ensure proper z-index */
+  @media (max-width: 768px) {
+    .main-content-mobile {
+      @apply ml-0;
+    }
+  }
 }

@@ -18,7 +18,7 @@ export default function MainLayout({ children, title, subtitle }: MainLayoutProp
       <MobileNavbar />
 
       {/* Main content */}
-      <div className="flex flex-col flex-1 w-0 overflow-hidden">
+      <div className="flex flex-col flex-1 w-0 overflow-hidden ml-64 main-content-mobile md:ml-64">
         <main className="relative flex-1 overflow-y-auto focus:outline-none pt-16 md:pt-0">
           <div className="py-6">
             <div className="px-4 sm:px-6 md:px-8">
