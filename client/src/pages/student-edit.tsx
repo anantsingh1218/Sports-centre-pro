@@ -42,7 +42,7 @@ export default function StudentEdit() {
   const params = useParams();
   const [, navigate] = useLocation();
   const { toast } = useToast();
-  const studentId = parseInt(params.id);
+  const studentId = params.id ? parseInt(params.id) : 0;
 
   // Fetch student data
   const { data: student, isLoading, error } = useQuery<Student>({

@@ -24,7 +24,7 @@ export default function StudentDetail() {
   const params = useParams();
   const [, navigate] = useLocation();
   const { toast } = useToast();
-  const studentId = parseInt(params.id);
+  const studentId = params.id ? parseInt(params.id) : 0;
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
 
   // Fetch student data

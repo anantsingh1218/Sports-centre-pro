@@ -5,6 +5,8 @@ import { Toaster } from "@/components/ui/toaster";
 import Dashboard from "@/pages/dashboard";
 import Registration from "@/pages/registration";
 import Students from "@/pages/students";
+import StudentDetail from "@/pages/student-detail";
+import StudentEdit from "@/pages/student-edit";
 import Sports from "@/pages/sports";
 import Attendance from "@/pages/attendance";
 import Payments from "@/pages/payments";
@@ -18,6 +20,8 @@ function Router() {
       <Route path="/" component={Dashboard} />
       <Route path="/registration" component={Registration} />
       <Route path="/students" component={Students} />
+      <Route path="/students/:id" component={StudentDetail} />
+      <Route path="/students/edit/:id" component={StudentEdit} />
       <Route path="/sports" component={Sports} />
       <Route path="/attendance" component={Attendance} />
       
