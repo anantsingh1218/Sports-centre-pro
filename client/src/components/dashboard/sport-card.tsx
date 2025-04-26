@@ -44,7 +44,7 @@ const getSportDefaults = (sportName: string) => {
     tags: string[]
   }> = {
     "Soccer": {
-      imageUrl: "https://images.unsplash.com/photo-1575361204480-aadea25e6e68?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=1200",
+      imageUrl: "https://images.unsplash.com/photo-1517466787929-bc90951d0974?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
       gradientFrom: "from-blue-400",
       gradientTo: "to-blue-600",
       icon: <Shirt className="h-5 w-5" />,
@@ -52,7 +52,7 @@ const getSportDefaults = (sportName: string) => {
       tags: ["team", "outdoor", "ball"]
     },
     "Basketball": {
-      imageUrl: "https://images.unsplash.com/photo-1546519638-68e109498ffc?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=1200",
+      imageUrl: "https://images.unsplash.com/photo-1518650300116-2a4490f0a2fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
       gradientFrom: "from-orange-400",
       gradientTo: "to-red-600",
       icon: <Trophy className="h-5 w-5" />,
@@ -60,7 +60,7 @@ const getSportDefaults = (sportName: string) => {
       tags: ["team", "indoor", "ball"]
     },
     "Swimming": {
-      imageUrl: "https://images.unsplash.com/photo-1560090995-01632a28895b?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=1200",
+      imageUrl: "https://images.unsplash.com/photo-1600965962361-9035dbfd1c50?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
       gradientFrom: "from-cyan-400",
       gradientTo: "to-blue-600",
       icon: <Droplets className="h-5 w-5" />,
@@ -68,7 +68,7 @@ const getSportDefaults = (sportName: string) => {
       tags: ["water", "individual", "endurance"]
     },
     "Tennis": {
-      imageUrl: "https://images.unsplash.com/photo-1595435934877-5f7a22dc7d6f?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=1200",
+      imageUrl: "https://images.unsplash.com/photo-1594737625785-a6cbdabd333c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
       gradientFrom: "from-green-400",
       gradientTo: "to-green-600",
       icon: <BookOpen className="h-5 w-5" />,
@@ -76,7 +76,7 @@ const getSportDefaults = (sportName: string) => {
       tags: ["racquet", "individual", "outdoor"]
     },
     "Volleyball": {
-      imageUrl: "https://images.unsplash.com/photo-1612872087720-bb876e2e67d1?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=1200",
+      imageUrl: "https://images.unsplash.com/photo-1588492069485-d05b56b2831d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
       gradientFrom: "from-yellow-400",
       gradientTo: "to-yellow-600",
       icon: <Users className="h-5 w-5" />,
@@ -84,7 +84,7 @@ const getSportDefaults = (sportName: string) => {
       tags: ["team", "indoor", "ball"]
     },
     "Yoga": {
-      imageUrl: "https://images.unsplash.com/photo-1575052814086-f385e2e2ad1b?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=1200",
+      imageUrl: "https://images.unsplash.com/photo-1599447292161-d03a66cc3e7e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
       gradientFrom: "from-purple-400",
       gradientTo: "to-purple-600",
       icon: <Waves className="h-5 w-5" />,
@@ -92,7 +92,7 @@ const getSportDefaults = (sportName: string) => {
       tags: ["flexibility", "individual", "mindfulness"]
     },
     "Athletics": {
-      imageUrl: "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=1200",
+      imageUrl: "https://images.unsplash.com/photo-1541252260730-0412e8e2108e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
       gradientFrom: "from-primary-400",
       gradientTo: "to-primary-600",
       icon: <Timer className="h-5 w-5" />,
@@ -100,7 +100,7 @@ const getSportDefaults = (sportName: string) => {
       tags: ["track", "individual", "speed"]
     },
     "Gymnastics": {
-      imageUrl: "https://images.unsplash.com/photo-1566241440091-ec10de8db2e1?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=1200",
+      imageUrl: "https://images.unsplash.com/photo-1580440282860-8555b1ae102c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
       gradientFrom: "from-pink-400",
       gradientTo: "to-pink-600",
       icon: <Flame className="h-5 w-5" />,
@@ -110,7 +110,7 @@ const getSportDefaults = (sportName: string) => {
   };
   
   return defaults[sportName] || {
-    imageUrl: "https://images.unsplash.com/photo-1517649763962-0c623066013b?ixlib=rb-4.0.3&q=85&fm=jpg&crop=entropy&cs=srgb&w=1200",
+    imageUrl: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
     gradientFrom: "from-slate-400",
     gradientTo: "to-slate-600",
     icon: <Dumbbell className="h-5 w-5" />,
@@ -156,7 +156,7 @@ export default function SportCard({
           <img
             src={sportImage}
             alt={name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            className="w-full h-full object-cover transition-transform duration-300"
           />
           <div className={cn(
             "absolute inset-0 opacity-50 bg-gradient-to-br",

@@ -34,13 +34,19 @@ export default function Sports() {
   const [searchQuery, setSearchQuery] = useState("");
   const [filterCategory, setFilterCategory] = useState("all");
 
+  interface StudentsPerSport {
+    sportId: number;
+    sportName: string;
+    count: number;
+  }
+
   // Fetch sports data
-  const { data: sports, isLoading: sportsLoading } = useQuery({
+  const { data: sports = [], isLoading: sportsLoading } = useQuery<Sport[]>({
     queryKey: ["/api/sports"],
   });
 
   // Fetch students per sport data
-  const { data: studentsPerSport, isLoading: studentsPerSportLoading } = useQuery({
+  const { data: studentsPerSport = [], isLoading: studentsPerSportLoading } = useQuery<StudentsPerSport[]>({
     queryKey: ["/api/dashboard/students-per-sport"],
   });
 
@@ -49,14 +55,14 @@ export default function Sports() {
   };
 
   const getSportStudentCount = (sportId: number) => {
-    const sport = studentsPerSport?.find(
-      (s: { sportId: number }) => s.sportId === sportId
+    const sport = studentsPerSport.find(
+      (s) => s.sportId === sportId
     );
     return sport?.count || 0;
   };
   
   // Filter and search functionality
-  const filteredSports = sports ? sports.filter((sport: Sport) => {
+  const filteredSports = sports.filter((sport: Sport) => {
     const matchesSearch = sport.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                           (sport.description && sport.description.toLowerCase().includes(searchQuery.toLowerCase()));
     const matchesCategory = filterCategory === "all" || 
@@ -64,11 +70,11 @@ export default function Sports() {
                           (filterCategory === "team" && sport.description?.toLowerCase().includes("team"));
     
     return matchesSearch && matchesCategory;
-  }) : [];
+  });
   
   // Calculate total students and average fee
-  const totalStudents = studentsPerSport ? studentsPerSport.reduce((acc: number, curr: any) => acc + curr.count, 0) : 0;
-  const averageFee = sports && sports.length > 0
+  const totalStudents = studentsPerSport.reduce((acc: number, curr) => acc + curr.count, 0);
+  const averageFee = sports.length > 0
     ? (sports.reduce((acc: number, sport: Sport) => acc + (sport.monthlyFee || 0), 0) / sports.length).toFixed(2)
     : "0.00";
 
@@ -169,12 +175,12 @@ export default function Sports() {
       
       {/* Sports grid */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-        {filteredSports?.map((sport: Sport & { scheduleDays?: string, scheduleTime?: string }) => (
+        {filteredSports.map((sport) => (
           <SportCard
             key={sport.id}
             id={sport.id}
             name={sport.name}
-            schedule={`${sport.scheduleDays || ''} • ${sport.scheduleTime || ''}`}
+            schedule={sport.scheduleDays && sport.scheduleTime ? `${sport.scheduleDays} • ${sport.scheduleTime}` : ''}
             imageUrl={sport.imageUrl || ''}
             studentCount={getSportStudentCount(sport.id)}
             monthlyFee={sport.monthlyFee}

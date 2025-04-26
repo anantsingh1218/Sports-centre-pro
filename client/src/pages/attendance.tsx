@@ -68,8 +68,9 @@ export default function Attendance() {
   
   // Fetch students for selected sport
   const { data: sportStudents = [], isLoading: isStudentsLoading } = useQuery<any[]>({
-    queryKey: ["/api/attendance/sport", selectedSport, "students"],
+    queryKey: ["/api/registrations"],
     enabled: !!selectedSport,
+    select: (data) => data.filter((reg: any) => reg.sportId === parseInt(selectedSport)),
   });
   
   // Fetch attendance data for the selected date and sport
