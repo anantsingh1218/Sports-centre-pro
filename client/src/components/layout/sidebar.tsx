@@ -24,13 +24,13 @@ export default function Sidebar() {
   const [location] = useLocation();
 
   return (
-    <div className="fixed h-full md:static md:flex md:w-64 md:flex-col">
-      <div className="flex flex-col flex-grow pt-5 overflow-y-auto bg-sidebar-background w-64 h-full">
-        <div className="flex items-center flex-shrink-0 px-4">
+    <aside className="w-64 bg-sidebar-background h-screen fixed left-0 top-0 z-20 sidebar hidden md:block">
+      <div className="flex flex-col h-full">
+        <div className="flex items-center px-4 h-16">
           <h1 className="text-xl font-bold text-white">Sports Centre</h1>
         </div>
-        <div className="flex flex-col flex-grow px-4 mt-5">
-          <nav className="flex-1 space-y-1">
+        <div className="flex-1 overflow-y-auto px-4 py-4">
+          <nav className="space-y-2">
             {navItems.map((item) => (
               <Link
                 key={item.path}
@@ -48,6 +48,6 @@ export default function Sidebar() {
           </nav>
         </div>
       </div>
-    </div>
+    </aside>
   );
 }

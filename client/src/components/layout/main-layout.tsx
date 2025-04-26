@@ -10,7 +10,7 @@ interface MainLayoutProps {
 
 export default function MainLayout({ children, title, subtitle }: MainLayoutProps) {
   return (
-    <div className="flex h-screen overflow-hidden">
+    <div className="min-h-screen bg-background">
       {/* Sidebar */}
       <Sidebar />
 
@@ -18,8 +18,8 @@ export default function MainLayout({ children, title, subtitle }: MainLayoutProp
       <MobileNavbar />
 
       {/* Main content */}
-      <div className="flex flex-col flex-1 w-0 overflow-hidden ml-64 main-content-mobile md:ml-64">
-        <main className="relative flex-1 overflow-y-auto focus:outline-none pt-16 md:pt-0">
+      <div className="main-content">
+        <main className="relative overflow-y-auto focus:outline-none pt-16 md:pt-4 min-h-screen">
           <div className="py-6">
             <div className="px-4 sm:px-6 md:px-8">
               {/* Page header */}

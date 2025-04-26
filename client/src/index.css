@@ -102,7 +102,7 @@
 
 @layer components {
   .sidebar-link {
-    @apply flex items-center px-2 py-2 text-sm font-medium rounded-md transition-colors;
+    @apply flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors;
   }
 
   .sidebar-link-active {
@@ -110,21 +110,32 @@
   }
 
   .sidebar-link-inactive {
-    @apply text-sidebar-foreground text-opacity-80 hover:bg-sidebar-accent hover:text-white;
+    @apply text-sidebar-foreground hover:bg-sidebar-accent hover:text-white;
   }
 
   .sidebar-icon {
-    @apply mr-3 text-lg;
+    @apply mr-3 h-5 w-5;
   }
 
   .stats-card-icon {
     @apply p-2 rounded-md;
   }
   
-  /* Hide sidebar on small screens but ensure proper z-index */
+  /* Make sidebar visible on desktop but hidden on mobile */
   @media (max-width: 768px) {
-    .main-content-mobile {
-      @apply ml-0;
+    aside.sidebar {
+      @apply hidden;
+    }
+    
+    .main-content {
+      @apply pl-0;
+    }
+  }
+  
+  /* Add padding for main content on desktop */
+  @media (min-width: 768px) {
+    .main-content {
+      @apply pl-64;
     }
   }
 }
