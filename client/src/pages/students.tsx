@@ -27,17 +27,44 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { Student } from "@shared/schema";
 
 export default function Students() {
   const [, navigate] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [studentToDelete, setStudentToDelete] = useState<number | null>(null);
+  const { toast } = useToast();
 
   // Fetch students data
-  const { data: students, isLoading } = useQuery({
+  const { data: students, isLoading } = useQuery<Student[]>({
     queryKey: ["/api/students"],
+    initialData: [],
   });
 
-  const filteredStudents = students?.filter((student) => {
+  // Delete student mutation
+  const deleteMutation = useMutation({
+    mutationFn: async (studentId: number) => {
+      return await apiRequest("DELETE", `/api/students/${studentId}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/students"] });
+      toast({
+        title: "Student deleted",
+        description: "The student has been successfully removed.",
+      });
+      setIsDeleteDialogOpen(false);
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to delete student. The student may have existing registrations.",
+        variant: "destructive",
+      });
+    }
+  });
+
+  const filteredStudents = students.filter((student: Student) => {
     const fullName = `${student.firstName} ${student.lastName}`.toLowerCase();
     const query = searchQuery.toLowerCase();
     return fullName.includes(query) || student.email.toLowerCase().includes(query);
@@ -45,6 +72,28 @@ export default function Students() {
 
   const handleAddStudent = () => {
     navigate("/registration");
+  };
+  
+  const handleViewStudent = (e: React.MouseEvent, studentId: number) => {
+    e.stopPropagation();
+    navigate(`/students/${studentId}`);
+  };
+  
+  const handleEditStudent = (e: React.MouseEvent, studentId: number) => {
+    e.stopPropagation();
+    navigate(`/students/edit/${studentId}`);
+  };
+  
+  const handleDeleteStudent = (e: React.MouseEvent, studentId: number) => {
+    e.stopPropagation();
+    setStudentToDelete(studentId);
+    setIsDeleteDialogOpen(true);
+  };
+  
+  const confirmDelete = () => {
+    if (studentToDelete) {
+      deleteMutation.mutate(studentToDelete);
+    }
   };
 
   return (
@@ -80,18 +129,19 @@ export default function Students() {
                 <TableHead>Email</TableHead>
                 <TableHead>Phone</TableHead>
                 <TableHead>Registered On</TableHead>
+                <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {isLoading ? (
                 <TableRow>
-                  <TableCell colSpan={5} className="text-center py-6 text-muted-foreground">
+                  <TableCell colSpan={6} className="text-center py-6 text-muted-foreground">
                     Loading students...
                   </TableCell>
                 </TableRow>
               ) : filteredStudents?.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={5} className="text-center py-6 text-muted-foreground">
+                  <TableCell colSpan={6} className="text-center py-6 text-muted-foreground">
                     {searchQuery
                       ? "No students match your search"
                       : "No students found"}
@@ -114,6 +164,37 @@ export default function Students() {
                     <TableCell>{student.email}</TableCell>
                     <TableCell>{student.phone}</TableCell>
                     <TableCell>{format(new Date(student.createdAt), "MMM d, yyyy")}</TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex justify-end space-x-2">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 w-8 p-0"
+                          onClick={(e) => handleViewStudent(e, student.id)}
+                        >
+                          <span className="sr-only">View details</span>
+                          <Eye className="h-4 w-4 text-slate-600" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 w-8 p-0"
+                          onClick={(e) => handleEditStudent(e, student.id)}
+                        >
+                          <span className="sr-only">Edit</span>
+                          <Edit className="h-4 w-4 text-blue-600" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          className="h-8 w-8 p-0"
+                          onClick={(e) => handleDeleteStudent(e, student.id)}
+                        >
+                          <span className="sr-only">Delete</span>
+                          <Trash2 className="h-4 w-4 text-red-600" />
+                        </Button>
+                      </div>
+                    </TableCell>
                   </TableRow>
                 ))
               )}
@@ -121,6 +202,28 @@ export default function Students() {
           </Table>
         </div>
       </div>
+
+      {/* Delete confirmation dialog */}
+      <AlertDialog open={isDeleteDialogOpen} onOpenChange={setIsDeleteDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This action cannot be undone. This will permanently delete the student record.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={confirmDelete}
+              className="bg-red-600 hover:bg-red-700"
+              disabled={deleteMutation.isPending}
+            >
+              {deleteMutation.isPending ? "Deleting..." : "Delete"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </MainLayout>
   );
 }
