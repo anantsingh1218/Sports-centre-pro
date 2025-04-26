@@ -230,3 +230,103 @@ export async function getFilteredRegistrations(month?: string, sportId?: number)
 
   return await query;
 }
+
+// Update payment status
+export async function updatePaymentStatus(id: number, status: 'paid' | 'pending' | 'unpaid') {
+  const [updatedRegistration] = await db
+    .update(schema.registrations)
+    .set({ 
+      paymentStatus: status,
+      // If we're marking as paid, we don't need an end date
+      ...(status === 'paid' ? { endDate: null } : {})
+    })
+    .where(eq(schema.registrations.id, id))
+    .returning();
+  
+  return updatedRegistration;
+}
+
+// Attendance functions
+export async function getAllAttendance() {
+  return await db.query.attendance.findMany({
+    orderBy: (attendance) => desc(attendance.date),
+    with: {
+      student: true,
+      sport: true,
+    },
+  });
+}
+
+export async function getAttendanceById(id: number) {
+  return await db.query.attendance.findFirst({
+    where: (attendance) => eq(attendance.id, id),
+    with: {
+      student: true,
+      sport: true,
+    },
+  });
+}
+
+export async function getAttendanceByStudentId(studentId: number) {
+  return await db.query.attendance.findMany({
+    where: (attendance) => eq(attendance.studentId, studentId),
+    with: {
+      sport: true,
+    },
+    orderBy: (attendance) => desc(attendance.date),
+  });
+}
+
+export async function getAttendanceBySportId(sportId: number) {
+  return await db.query.attendance.findMany({
+    where: (attendance) => eq(attendance.sportId, sportId),
+    with: {
+      student: true,
+    },
+    orderBy: (attendance) => desc(attendance.date),
+  });
+}
+
+export async function getAttendanceByDateRange(sportId: number, startDate: Date, endDate: Date) {
+  return await db.query.attendance.findMany({
+    where: and(
+      eq(schema.attendance.sportId, sportId),
+      sql`${schema.attendance.date} >= ${startDate}`,
+      sql`${schema.attendance.date} <= ${endDate}`
+    ),
+    with: {
+      student: true,
+    },
+    orderBy: (attendance) => desc(attendance.date),
+  });
+}
+
+export async function createAttendance(attendance: schema.AttendanceInsert) {
+  const [newAttendance] = await db.insert(schema.attendance).values(attendance).returning();
+  return newAttendance;
+}
+
+export async function updateAttendance(id: number, attendance: Partial<schema.AttendanceInsert>) {
+  const [updatedAttendance] = await db
+    .update(schema.attendance)
+    .set({
+      ...attendance,
+      updatedAt: new Date(),
+    })
+    .where(eq(schema.attendance.id, id))
+    .returning();
+  return updatedAttendance;
+}
+
+export async function deleteAttendance(id: number) {
+  await db.delete(schema.attendance).where(eq(schema.attendance.id, id));
+}
+
+export async function getStudentsForAttendance(sportId: number) {
+  return await db.query.registrations.findMany({
+    where: eq(schema.registrations.sportId, sportId),
+    with: {
+      student: true,
+    },
+  });
+}

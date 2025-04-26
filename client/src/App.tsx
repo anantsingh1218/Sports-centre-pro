@@ -6,6 +6,7 @@ import Dashboard from "@/pages/dashboard";
 import Registration from "@/pages/registration";
 import Students from "@/pages/students";
 import Sports from "@/pages/sports";
+import Attendance from "@/pages/attendance";
 import Payments from "@/pages/payments";
 import Settings from "@/pages/settings";
 import NotFound from "@/pages/not-found";

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
 import MainLayout from "@/components/layout/main-layout";
 import {
@@ -25,25 +25,67 @@ import {
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
-import { Search, Filter, Download, CreditCard, DollarSign, RefreshCcw, Check } from "lucide-react";
+import { apiRequest } from "@/lib/queryClient";
+import { 
+  Search, 
+  Filter, 
+  Download, 
+  CreditCard, 
+  DollarSign, 
+  RefreshCcw, 
+  Check,
+  Loader2,
+  AlertTriangle
+} from "lucide-react";
 
 export default function Payments() {
   const { toast } = useToast();
   const [searchQuery, setSearchQuery] = useState("");
   const [paymentStatus, setPaymentStatus] = useState("all");
+  const queryClient = useQueryClient();
   
   // Fetch registrations data
   const { data: registrations = [], isLoading } = useQuery<any[]>({
     queryKey: ["/api/registrations"],
   });
   
+  // Define mutation for updating payment status
+  const updatePaymentStatusMutation = useMutation({
+    mutationFn: async ({ id, status }: { id: number, status: string }) => {
+      return await apiRequest(
+        "PATCH", 
+        `/api/registrations/${id}/payment-status`, 
+        { status }
+      );
+    },
+    onSuccess: () => {
+      // Invalidate and refetch registrations data
+      queryClient.invalidateQueries({ queryKey: ["/api/registrations"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/dashboard/stats"] });
+    },
+  });
+  
   // Function to handle payment
   const handlePayment = (id: number) => {
-    toast({
-      title: "Payment processed",
-      description: `Payment for registration #${id} has been processed successfully.`,
-      variant: "default",
-    });
+    updatePaymentStatusMutation.mutate(
+      { id, status: "paid" },
+      {
+        onSuccess: () => {
+          toast({
+            title: "Payment processed",
+            description: `Payment for registration #${id} has been marked as paid successfully.`,
+            variant: "default",
+          });
+        },
+        onError: (error) => {
+          toast({
+            title: "Error processing payment",
+            description: "Failed to mark payment as paid. Please try again.",
+            variant: "destructive",
+          });
+        }
+      }
+    );
   };
   
   // Function to send payment reminder
@@ -170,9 +212,14 @@ export default function Payments() {
                                       variant="ghost" 
                                       size="sm"
                                       onClick={() => handlePayment(registration.id)}
+                                      disabled={updatePaymentStatusMutation.isPending}
                                     >
-                                      <CreditCard className="h-4 w-4 mr-1" />
-                                      Pay
+                                      {updatePaymentStatusMutation.isPending ? (
+                                        <Loader2 className="h-4 w-4 mr-1 animate-spin" />
+                                      ) : (
+                                        <CreditCard className="h-4 w-4 mr-1" />
+                                      )}
+                                      {updatePaymentStatusMutation.isPending ? "Processing..." : "Pay"}
                                     </Button>
                                     <Button 
                                       variant="ghost" 
@@ -257,9 +304,14 @@ export default function Payments() {
                         gradientTo="to-primary-700"
                         size="sm"
                         onClick={() => handlePayment(registration.id)}
+                        disabled={updatePaymentStatusMutation.isPending}
                       >
-                        <DollarSign className="h-4 w-4 mr-1" />
-                        Pay Now
+                        {updatePaymentStatusMutation.isPending ? (
+                          <Loader2 className="h-4 w-4 mr-1 animate-spin" />
+                        ) : (
+                          <DollarSign className="h-4 w-4 mr-1" />
+                        )}
+                        {updatePaymentStatusMutation.isPending ? "Processing..." : "Pay Now"}
                       </GradientButton>
                     </CardFooter>
                   </Card>
