@@ -644,52 +644,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   app.post(`${apiPrefix}/attendance`, async (req, res) => {
     try {
-      // Log the incoming request body for debugging 
+      // Log the incoming request body for debugging
       console.log("Attendance request body:", JSON.stringify(req.body, null, 2));
       
-      // Since we've detected a Zod validation error, let's skip schema validation
-      // and directly create the attendance record with the expected types
-      
-      // For debugging purposes, let's log all validation errors if any
-      try {
-        schema.attendanceInsertSchema.parse(req.body);
-      } catch (validationError) {
-        if (validationError instanceof z.ZodError) {
-          console.error("Validation errors:", JSON.stringify(validationError.errors, null, 2));
-        }
-      }
-      
-      // Extract and transform values directly
-      let { studentId, sportId, date, status, notes } = req.body;
-      
-      // Ensure student and sport IDs are numbers
-      studentId = typeof studentId === 'string' ? parseInt(studentId) : studentId;
-      sportId = typeof sportId === 'string' ? parseInt(sportId) : sportId;
-      
-      // Validate the values manually
-      if (!studentId || !sportId || !status) {
-        return res.status(400).json({
-          error: "Missing required fields",
-          details: "studentId, sportId and status are required"
-        });
-      }
-      
-      if (isNaN(studentId) || isNaN(sportId)) {
-        return res.status(400).json({
-          error: "Invalid ID format",
-          details: "studentId and sportId must be valid numbers"
-        });
-      }
-      
-      // Create the attendance record
-      const attendance = await storage.createAttendance({
-        studentId,
-        sportId,
-        date: new Date(), // Use current date as default
-        status, 
-        notes: notes || null
+      // Define a simpler schema for our attendance API endpoint
+      const attendanceApiSchema = z.object({
+        studentId: z.number(),
+        sportId: z.number(),
+        status: z.enum(['present', 'absent', 'late', 'excused']),
+        notes: z.string().optional().nullable()
       });
       
+      // Try to transform and validate the input data
+      let validatedData;
+      try {
+        validatedData = attendanceApiSchema.parse({
+          studentId: Number(req.body.studentId),
+          sportId: Number(req.body.sportId),
+          status: req.body.status,
+          notes: req.body.notes || null
+        });
+        console.log("Validated data:", validatedData);
+      } catch (validationError) {
+        console.error("Validation error details:", JSON.stringify(validationError, null, 2));
+        return res.status(400).json({ 
+          error: "Validation failed", 
+          details: validationError instanceof z.ZodError ? validationError.errors : "Unknown validation error" 
+        });
+      }
+      
+      // Create the attendance record with our validated data
+      const attendance = await storage.createAttendance({
+        studentId: validatedData.studentId,
+        sportId: validatedData.sportId,
+        date: new Date(), // Use current date as default
+        status: validatedData.status,
+        notes: validatedData.notes
+      });
+      
+      console.log("Attendance record created:", attendance);
       return res.status(201).json(attendance);
     } catch (error) {
       console.error("Error creating attendance record:", error);
@@ -709,7 +702,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ error: "Attendance record not found" });
       }
       
-      const updatedAttendance = await storage.updateAttendance(id, req.body);
+      console.log("Update attendance request body:", JSON.stringify(req.body, null, 2));
+      
+      // Define update schema
+      const updateSchema = z.object({
+        status: z.enum(['present', 'absent', 'late', 'excused']).optional(),
+        notes: z.string().optional().nullable()
+      });
+      
+      let validatedData;
+      try {
+        validatedData = updateSchema.parse(req.body);
+        console.log("Validated update data:", validatedData);
+      } catch (validationError) {
+        console.error("Update validation error:", JSON.stringify(validationError, null, 2));
+        return res.status(400).json({ 
+          error: "Validation failed", 
+          details: validationError instanceof z.ZodError ? validationError.errors : "Unknown validation error" 
+        });
+      }
+      
+      const updatedAttendance = await storage.updateAttendance(id, validatedData);
+      console.log("Updated attendance:", updatedAttendance);
       return res.json(updatedAttendance);
     } catch (error) {
       console.error("Error updating attendance record:", error);
