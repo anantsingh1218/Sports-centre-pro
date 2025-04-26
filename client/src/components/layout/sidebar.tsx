@@ -5,6 +5,7 @@ import {
   UserPlus,
   Users,
   Dumbbell,
+  ClipboardCheck,
   DollarSign,
   Settings,
   ChevronLeft,
@@ -17,6 +18,7 @@ const navItems = [
   { path: "/registration", label: "Registration", icon: <UserPlus className="sidebar-icon" /> },
   { path: "/students", label: "Students", icon: <Users className="sidebar-icon" /> },
   { path: "/sports", label: "Sports", icon: <Dumbbell className="sidebar-icon" /> },
+  { path: "/attendance", label: "Attendance", icon: <ClipboardCheck className="sidebar-icon" /> },
   { path: "/payments", label: "Payments", icon: <DollarSign className="sidebar-icon" /> },
   { path: "/settings", label: "Settings", icon: <Settings className="sidebar-icon" /> },
 ];

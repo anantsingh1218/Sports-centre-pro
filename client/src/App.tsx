@@ -19,6 +19,7 @@ function Router() {
       <Route path="/registration" component={Registration} />
       <Route path="/students" component={Students} />
       <Route path="/sports" component={Sports} />
+      <Route path="/attendance" component={Attendance} />
       
       {/* Implemented pages */}
       <Route path="/payments" component={Payments} />
