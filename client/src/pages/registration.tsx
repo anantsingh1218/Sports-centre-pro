@@ -2,7 +2,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { studentRegistrationSchema, type StudentRegistrationForm } from "@shared/schema";
+import { studentRegistrationSchema, type StudentRegistrationForm, type Sport } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
 import MainLayout from "@/components/layout/main-layout";
 import {
@@ -33,7 +33,7 @@ export default function Registration() {
   const queryClient = useQueryClient();
 
   // Fetch sports list
-  const { data: sports, isLoading: sportsLoading } = useQuery({
+  const { data: sports = [], isLoading: sportsLoading } = useQuery<Sport[]>({
     queryKey: ["/api/sports"],
   });
 
@@ -68,7 +68,7 @@ export default function Registration() {
       toast({
         title: "Success!",
         description: "Student registered successfully.",
-        variant: "success",
+        variant: "default", // Using default instead of success
       });
       
       // Invalidate relevant queries
@@ -87,13 +87,8 @@ export default function Registration() {
   });
 
   function onSubmit(data: StudentRegistrationForm) {
-    // Convert sportId to number
-    const formattedData = {
-      ...data,
-      sportId: Number(data.sportId),
-    };
-
-    registerMutation.mutate(formattedData);
+    // The sportId is already a number thanks to our field onChange handler
+    registerMutation.mutate(data);
   }
 
   function handleClearForm() {
@@ -216,7 +211,7 @@ export default function Registration() {
                     <FormItem>
                       <FormLabel>Sport</FormLabel>
                       <Select
-                        onValueChange={field.onChange}
+                        onValueChange={(value) => field.onChange(parseInt(value))}
                         defaultValue={field.value?.toString()}
                       >
                         <FormControl>
@@ -228,7 +223,7 @@ export default function Registration() {
                           {sportsLoading ? (
                             <SelectItem value="">Loading sports...</SelectItem>
                           ) : (
-                            sports?.map((sport) => (
+                            sports.map((sport: Sport) => (
                               <SelectItem
                                 key={sport.id}
                                 value={sport.id.toString()}
