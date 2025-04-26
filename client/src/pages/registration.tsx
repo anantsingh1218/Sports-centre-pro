@@ -369,12 +369,13 @@ export default function Registration() {
                       <FormControl>
                         <Checkbox
                           checked={field.value}
-                          onCheckedChange={field.onChange}
+                          onCheckedChange={(checked) => field.onChange(checked)}
+                          id="terms"
                           className="border-slate-300 data-[state=checked]:bg-primary-500 data-[state=checked]:border-primary-500"
                         />
                       </FormControl>
                       <div className="space-y-1 leading-none">
-                        <FormLabel className="text-slate-700">
+                        <FormLabel className="text-slate-700" htmlFor="terms">
                           I agree to the terms and conditions
                         </FormLabel>
                       </div>
@@ -389,6 +390,7 @@ export default function Registration() {
                     disabled={registerMutation.isPending}
                     gradientFrom="from-primary-500"
                     gradientTo="to-primary-700"
+                    className="text-white font-semibold px-6 py-2 text-lg"
                   >
                     {registerMutation.isPending
                       ? "Registering..."
