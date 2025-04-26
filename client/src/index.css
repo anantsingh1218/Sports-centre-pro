@@ -102,23 +102,36 @@
 
 @layer components {
   .sidebar-link {
-    @apply flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors;
+    @apply flex items-center px-3 py-2 text-sm font-medium rounded-md transition-all duration-200;
   }
 
   .sidebar-link-active {
-    @apply bg-sidebar-accent text-white;
+    @apply bg-purple-700 text-white shadow-lg;
   }
 
   .sidebar-link-inactive {
-    @apply text-purple-100 hover:bg-sidebar-accent hover:text-white;
+    @apply text-purple-100 hover:bg-purple-800 hover:text-white hover:shadow-md;
   }
 
   .sidebar-icon {
-    @apply mr-3 h-5 w-5 text-purple-300;
+    @apply h-5 w-5 text-pink-300;
   }
 
   .stats-card-icon {
     @apply p-2 rounded-md;
+  }
+  
+  @keyframes glow {
+    0%, 100% {
+      text-shadow: 0 0 5px rgba(219, 39, 119, 0.5);
+    }
+    50% {
+      text-shadow: 0 0 20px rgba(219, 39, 119, 0.8), 0 0 30px rgba(219, 39, 119, 0.6);
+    }
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite;
   }
   
   /* Make sidebar visible on desktop but hidden on mobile */

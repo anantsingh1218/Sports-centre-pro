@@ -1,41 +1,70 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Link, useLocation } from "wouter";
 import {
   LayoutDashboard,
   UserPlus,
   Users,
   Dumbbell,
-  Calendar,
   DollarSign,
   Settings,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
+import { SidebarContext } from "./main-layout";
 
 const navItems = [
   { path: "/", label: "Dashboard", icon: <LayoutDashboard className="sidebar-icon" /> },
   { path: "/registration", label: "Registration", icon: <UserPlus className="sidebar-icon" /> },
   { path: "/students", label: "Students", icon: <Users className="sidebar-icon" /> },
   { path: "/sports", label: "Sports", icon: <Dumbbell className="sidebar-icon" /> },
-  { path: "/schedule", label: "Schedule", icon: <Calendar className="sidebar-icon" /> },
   { path: "/payments", label: "Payments", icon: <DollarSign className="sidebar-icon" /> },
   { path: "/settings", label: "Settings", icon: <Settings className="sidebar-icon" /> },
 ];
 
 export default function Sidebar() {
   const [location] = useLocation();
+  const { collapsed, setCollapsed } = useContext(SidebarContext);
+
+  const toggleCollapse = () => {
+    setCollapsed(!collapsed);
+  };
 
   return (
-    <aside className="w-64 bg-sidebar-background h-screen fixed left-0 top-0 z-20 sidebar hidden md:block">
+    <aside 
+      className={`bg-gradient-to-r from-purple-900 to-indigo-900 h-screen fixed left-0 top-0 z-20 sidebar hidden md:block transition-all duration-300 ease-in-out ${
+        collapsed ? 'w-20' : 'w-64'
+      }`}
+    >
       <div className="flex flex-col h-full">
-        <div className="flex items-center px-4 h-16">
-          <div className="logo-container">
-            <h1 className="text-xl font-bold">
-              <span className="text-purple-300">Genisys</span>
-              <span className="text-white"> Sports </span>
-              <span className="text-purple-300">Club</span>
-            </h1>
-          </div>
+        <div className={`flex items-center ${collapsed ? 'justify-center' : 'px-4'} h-16`}>
+          {!collapsed ? (
+            <div className="logo-container animate-pulse">
+              <h1 className="text-xl font-bold">
+                <span className="text-pink-300">Genisys</span>
+                <span className="text-white"> Sports </span>
+                <span className="text-pink-300">Club</span>
+              </h1>
+            </div>
+          ) : (
+            <div className="logo-container animate-pulse">
+              <h1 className="text-xl font-bold">
+                <span className="text-pink-300">GSC</span>
+              </h1>
+            </div>
+          )}
         </div>
-        <div className="flex-1 overflow-y-auto px-4 py-4">
+        
+        <button 
+          onClick={toggleCollapse}
+          className="absolute top-4 -right-3 bg-purple-600 hover:bg-purple-700 text-white p-1 rounded-full shadow-md transition-all duration-200 transform hover:scale-110"
+        >
+          {collapsed ? 
+            <ChevronRight className="h-4 w-4" /> : 
+            <ChevronLeft className="h-4 w-4" />
+          }
+        </button>
+        
+        <div className={`flex-1 overflow-y-auto ${collapsed ? 'px-2' : 'px-4'} py-4`}>
           <nav className="space-y-2">
             {navItems.map((item) => (
               <Link
@@ -45,10 +74,13 @@ export default function Sidebar() {
                   location === item.path
                     ? "sidebar-link-active"
                     : "sidebar-link-inactive"
-                }`}
+                } ${collapsed ? 'justify-center' : ''} group`}
+                title={collapsed ? item.label : ''}
               >
-                {item.icon}
-                {item.label}
+                <div className={`${collapsed ? 'mr-0' : 'mr-3'} transition-transform duration-200 transform group-hover:scale-110`}>
+                  {item.icon}
+                </div>
+                {!collapsed && <span>{item.label}</span>}
               </Link>
             ))}
           </nav>
