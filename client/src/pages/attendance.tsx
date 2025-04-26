@@ -157,7 +157,7 @@ export default function Attendance() {
         {
           studentId,
           sportId: parseInt(selectedSport),
-          date: selectedDate,
+          date: selectedDate ? selectedDate.toISOString() : new Date().toISOString(),
           status,
         },
         {
