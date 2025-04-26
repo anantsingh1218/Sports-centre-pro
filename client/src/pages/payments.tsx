@@ -149,7 +149,7 @@ export default function Payments() {
                               {registration.student?.firstName} {registration.student?.lastName}
                             </TableCell>
                             <TableCell>{registration.sport?.name}</TableCell>
-                            <TableCell>${registration.sport?.monthlyFee || "0.00"}</TableCell>
+                            <TableCell>₹{registration.sport?.monthlyFee || "0.00"}</TableCell>
                             <TableCell>
                               {registration.createdAt ? format(new Date(registration.createdAt), "MMM d, yyyy") : "N/A"}
                             </TableCell>
@@ -229,7 +229,7 @@ export default function Payments() {
                         </div>
                         <div className="flex justify-between text-sm">
                           <span className="text-slate-500">Amount Due:</span>
-                          <span className="font-medium">${registration.sport?.monthlyFee || "0.00"}</span>
+                          <span className="font-medium">₹{registration.sport?.monthlyFee || "0.00"}</span>
                         </div>
                         <div className="flex justify-between text-sm">
                           <span className="text-slate-500">Status:</span>
@@ -286,13 +286,13 @@ export default function Payments() {
                 <CardDescription className="text-green-600">Current month earnings</CardDescription>
               </CardHeader>
               <CardContent className="pt-4">
-                <div className="text-3xl font-bold">$2,450.00</div>
+                <div className="text-3xl font-bold">₹2,450.00</div>
                 <p className="text-sm text-slate-500 mt-1">From 24 payments</p>
                 <div className="h-1 w-full bg-slate-100 mt-4">
                   <div className="h-1 bg-green-500 w-3/4"></div>
                 </div>
                 <div className="flex justify-between text-xs text-slate-500 mt-1">
-                  <span>Target: $3,200</span>
+                  <span>Target: ₹3,200</span>
                   <span>76% Achieved</span>
                 </div>
               </CardContent>
@@ -322,7 +322,7 @@ export default function Payments() {
                 <CardDescription className="text-amber-600">Amount due</CardDescription>
               </CardHeader>
               <CardContent className="pt-4">
-                <div className="text-3xl font-bold">$850.00</div>
+                <div className="text-3xl font-bold">₹850.00</div>
                 <p className="text-sm text-slate-500 mt-1">From 8 unpaid registrations</p>
                 <div className="h-1 w-full bg-slate-100 mt-4">
                   <div className="h-1 bg-amber-500 w-1/4"></div>
