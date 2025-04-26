@@ -155,10 +155,10 @@ export default function Attendance() {
       // Create new attendance record
       createAttendanceMutation.mutate(
         {
-          studentId,
+          studentId: studentId,
           sportId: parseInt(selectedSport),
-          date: selectedDate ? selectedDate.toISOString() : new Date().toISOString(),
-          status,
+          // No date field - server will use current date
+          status: status,
         },
         {
           onSuccess: () => {

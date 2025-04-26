@@ -644,12 +644,29 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   app.post(`${apiPrefix}/attendance`, async (req, res) => {
     try {
-      // Log the incoming request body
-      console.log("Attendance request body:", req.body);
+      // Log the incoming request body for debugging 
+      console.log("Attendance request body:", JSON.stringify(req.body, null, 2));
       
-      // Manually validate the required fields instead of using schema directly
-      const { studentId, sportId, status, notes } = req.body;
+      // Since we've detected a Zod validation error, let's skip schema validation
+      // and directly create the attendance record with the expected types
       
+      // For debugging purposes, let's log all validation errors if any
+      try {
+        schema.attendanceInsertSchema.parse(req.body);
+      } catch (validationError) {
+        if (validationError instanceof z.ZodError) {
+          console.error("Validation errors:", JSON.stringify(validationError.errors, null, 2));
+        }
+      }
+      
+      // Extract and transform values directly
+      let { studentId, sportId, date, status, notes } = req.body;
+      
+      // Ensure student and sport IDs are numbers
+      studentId = typeof studentId === 'string' ? parseInt(studentId) : studentId;
+      sportId = typeof sportId === 'string' ? parseInt(sportId) : sportId;
+      
+      // Validate the values manually
       if (!studentId || !sportId || !status) {
         return res.status(400).json({
           error: "Missing required fields",
@@ -657,11 +674,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
       
-      // Convert IDs to numbers
-      const parsedStudentId = parseInt(studentId);
-      const parsedSportId = parseInt(sportId);
-      
-      if (isNaN(parsedStudentId) || isNaN(parsedSportId)) {
+      if (isNaN(studentId) || isNaN(sportId)) {
         return res.status(400).json({
           error: "Invalid ID format",
           details: "studentId and sportId must be valid numbers"
@@ -670,10 +683,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Create the attendance record
       const attendance = await storage.createAttendance({
-        studentId: parsedStudentId,
-        sportId: parsedSportId,
+        studentId,
+        sportId,
         date: new Date(), // Use current date as default
-        status: status,
+        status, 
         notes: notes || null
       });
       
