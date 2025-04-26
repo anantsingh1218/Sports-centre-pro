@@ -12,6 +12,8 @@ interface StatsCardProps {
   changeType?: "increase" | "decrease" | "neutral";
   changeValue?: string | number;
   changeSuffix?: string;
+  gradientFrom?: string;
+  gradientTo?: string;
 }
 
 export default function StatsCard({
@@ -23,10 +25,16 @@ export default function StatsCard({
   changeType,
   changeValue,
   changeSuffix,
+  gradientFrom = "from-white",
+  gradientTo = "to-slate-50",
 }: StatsCardProps) {
   return (
-    <Card className="overflow-hidden">
-      <CardContent className="p-6">
+    <Card className="overflow-hidden border-none shadow-md">
+      <CardContent className={cn(
+        "p-6 bg-gradient-to-br",
+        gradientFrom,
+        gradientTo
+      )}>
         <div className="flex items-center">
           <div className={cn("p-2 rounded-md", iconBgClass)}>
             {icon}

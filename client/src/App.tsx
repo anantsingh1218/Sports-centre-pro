@@ -6,6 +6,9 @@ import Dashboard from "@/pages/dashboard";
 import Registration from "@/pages/registration";
 import Students from "@/pages/students";
 import Sports from "@/pages/sports";
+import Schedule from "@/pages/schedule";
+import Payments from "@/pages/payments";
+import Settings from "@/pages/settings";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -17,22 +20,10 @@ function Router() {
       <Route path="/students" component={Students} />
       <Route path="/sports" component={Sports} />
       
-      {/* Placeholder routes for future implementation */}
-      <Route path="/schedule">
-        <div className="flex h-screen items-center justify-center">
-          <h1 className="text-2xl">Schedule page - Coming soon</h1>
-        </div>
-      </Route>
-      <Route path="/payments">
-        <div className="flex h-screen items-center justify-center">
-          <h1 className="text-2xl">Payments page - Coming soon</h1>
-        </div>
-      </Route>
-      <Route path="/settings">
-        <div className="flex h-screen items-center justify-center">
-          <h1 className="text-2xl">Settings page - Coming soon</h1>
-        </div>
-      </Route>
+      {/* Implemented pages */}
+      <Route path="/schedule" component={Schedule} />
+      <Route path="/payments" component={Payments} />
+      <Route path="/settings" component={Settings} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />

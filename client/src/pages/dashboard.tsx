@@ -104,6 +104,8 @@ export default function Dashboard() {
           changeType="increase"
           changeValue="12%"
           changeSuffix="from last month"
+          gradientFrom="from-primary-50"
+          gradientTo="to-white"
         />
         <StatsCard
           title="Active Sports"
@@ -114,6 +116,8 @@ export default function Dashboard() {
           changeType="increase"
           changeValue="2"
           changeSuffix="new this quarter"
+          gradientFrom="from-blue-50"
+          gradientTo="to-white"
         />
         <StatsCard
           title="Revenue (Monthly)"
@@ -124,6 +128,8 @@ export default function Dashboard() {
           changeType="increase"
           changeValue="8.3%"
           changeSuffix="from last month"
+          gradientFrom="from-green-50"
+          gradientTo="to-white"
         />
         <StatsCard
           title="New Registrations"
@@ -134,6 +140,8 @@ export default function Dashboard() {
           changeType="decrease"
           changeValue="4%"
           changeSuffix="from last month"
+          gradientFrom="from-amber-50"
+          gradientTo="to-white"
         />
       </div>
 
