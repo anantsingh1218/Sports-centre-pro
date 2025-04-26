@@ -41,7 +41,13 @@ export default function MobileNavbar() {
           </SheetTrigger>
           <SheetContent side="left" className="w-64 p-0 bg-sidebar-background z-50">
             <div className="flex h-16 items-center px-4 border-b border-sidebar-border">
-              <h1 className="text-xl font-bold text-white">Sports Centre</h1>
+              <div className="logo-container">
+                <h1 className="text-xl font-bold">
+                  <span className="text-purple-300">Genisys</span>
+                  <span className="text-white"> Sports </span>
+                  <span className="text-purple-300">Club</span>
+                </h1>
+              </div>
             </div>
             <nav className="flex-1 space-y-1 p-4">
               {navItems.map((item) => (
@@ -62,7 +68,11 @@ export default function MobileNavbar() {
             </nav>
           </SheetContent>
         </Sheet>
-        <h1 className="ml-3 text-xl font-bold text-primary-900">Sports Centre</h1>
+        <h1 className="ml-3 text-xl font-bold text-primary-900">
+          <span className="text-purple-600">Genisys</span>
+          <span> Sports </span>
+          <span className="text-purple-600">Club</span>
+        </h1>
       </div>
       <div className="flex items-center space-x-2">
         <button

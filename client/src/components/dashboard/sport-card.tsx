@@ -105,18 +105,10 @@ export default function SportCard({
       <CardContent className="p-4 bg-gradient-to-b from-white to-slate-50">
         <h3 className="font-semibold text-slate-900">{name}</h3>
         <p className="text-sm text-slate-500 mt-1">{schedule}</p>
-        <div className="mt-4 flex justify-between items-center">
+        <div className="mt-4 flex items-center">
           <span className="text-sm font-medium text-primary-700">
-            ${monthlyFee}/month
+            ₹{monthlyFee}/month
           </span>
-          <GradientButton 
-            size="sm"
-            gradientFrom={gradientFrom}
-            gradientTo={gradientTo}
-            onClick={() => onViewDetails(id)}
-          >
-            View Details
-          </GradientButton>
         </div>
       </CardContent>
     </Card>

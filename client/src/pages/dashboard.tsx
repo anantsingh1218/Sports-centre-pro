@@ -135,7 +135,7 @@ export default function Dashboard() {
         />
         <StatsCard
           title="Revenue (Monthly)"
-          value={statsLoading ? "Loading..." : `$${stats?.monthlyRevenue || 0}`}
+          value={statsLoading ? "Loading..." : `₹${stats?.monthlyRevenue || 0}`}
           icon={<DollarSign className="text-green-700 h-5 w-5" />}
           iconBgClass="bg-green-100"
           iconClass="text-green-700"

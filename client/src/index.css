@@ -110,11 +110,11 @@
   }
 
   .sidebar-link-inactive {
-    @apply text-sidebar-foreground hover:bg-sidebar-accent hover:text-white;
+    @apply text-purple-100 hover:bg-sidebar-accent hover:text-white;
   }
 
   .sidebar-icon {
-    @apply mr-3 h-5 w-5;
+    @apply mr-3 h-5 w-5 text-purple-300;
   }
 
   .stats-card-icon {
