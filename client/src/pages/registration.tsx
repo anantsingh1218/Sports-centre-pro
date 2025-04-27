@@ -251,7 +251,7 @@ export default function Registration() {
                         </FormControl>
                         <SelectContent>
                           {sportsLoading ? (
-                            <SelectItem value="">Loading sports...</SelectItem>
+                            <SelectItem value="loading">Loading sports...</SelectItem>
                           ) : (
                             sports.map((sport: Sport) => (
                               <SelectItem
@@ -365,21 +365,23 @@ export default function Registration() {
                   control={form.control}
                   name="termsAccepted"
                   render={({ field }) => (
-                    <FormItem className="flex flex-row items-start space-x-3 space-y-0">
-                      <FormControl>
-                        <Checkbox
-                          checked={field.value}
-                          onCheckedChange={(checked) => field.onChange(checked)}
-                          id="terms"
-                          className="border-slate-300 data-[state=checked]:bg-primary-500 data-[state=checked]:border-primary-500"
-                        />
-                      </FormControl>
-                      <div className="space-y-1 leading-none">
-                        <FormLabel className="text-slate-700" htmlFor="terms">
-                          I agree to the terms and conditions
-                        </FormLabel>
+                    <FormItem className="relative">
+                      <div className="flex flex-row items-start space-x-3 space-y-0">
+                        <FormControl>
+                          <Checkbox
+                            checked={field.value}
+                            onCheckedChange={(checked) => field.onChange(checked)}
+                            id="terms"
+                            className="border-slate-300 data-[state=checked]:bg-primary-500 data-[state=checked]:border-primary-500 relative z-10"
+                          />
+                        </FormControl>
+                        <div className="space-y-1 leading-none">
+                          <FormLabel className="text-slate-700 cursor-pointer" htmlFor="terms">
+                            I agree to the terms and conditions
+                          </FormLabel>
+                        </div>
                       </div>
-                      <FormMessage />
+                      <FormMessage className="mt-1" />
                     </FormItem>
                   )}
                 />
