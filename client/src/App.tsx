@@ -3,7 +3,7 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import Dashboard from "@/pages/dashboard";
-import Registration from "@/pages/registration";
+import Registration from "@/pages/registration-fixed";
 import Students from "@/pages/students";
 import StudentDetail from "@/pages/student-detail";
 import StudentEdit from "@/pages/student-edit";
