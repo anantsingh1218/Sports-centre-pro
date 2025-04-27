@@ -213,7 +213,7 @@ export default function Registration() {
                       <FormLabel className="text-slate-700">Gender</FormLabel>
                       <Select
                         onValueChange={field.onChange}
-                        defaultValue={field.value}
+                        value={field.value || ""}
                       >
                         <FormControl>
                           <SelectTrigger className="border-slate-200 focus-visible:ring-primary-500">
@@ -224,9 +224,7 @@ export default function Registration() {
                           <SelectItem value="male">Male</SelectItem>
                           <SelectItem value="female">Female</SelectItem>
                           <SelectItem value="other">Other</SelectItem>
-                          <SelectItem value="prefer-not-to-say">
-                            Prefer not to say
-                          </SelectItem>
+                          <SelectItem value="prefer-not-to-say">Prefer not to say</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -242,7 +240,7 @@ export default function Registration() {
                       <FormLabel className="text-slate-700">Sport</FormLabel>
                       <Select
                         onValueChange={(value) => field.onChange(parseInt(value))}
-                        defaultValue={field.value?.toString()}
+                        value={field.value ? field.value.toString() : ""}
                       >
                         <FormControl>
                           <SelectTrigger className="border-slate-200 focus-visible:ring-primary-500">
@@ -250,18 +248,13 @@ export default function Registration() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {sportsLoading ? (
-                            <SelectItem value="loading">Loading sports...</SelectItem>
-                          ) : (
+                          {!sportsLoading && sports && sports.length > 0 && 
                             sports.map((sport: Sport) => (
-                              <SelectItem
-                                key={sport.id}
-                                value={sport.id.toString()}
-                              >
+                              <SelectItem key={sport.id} value={sport.id.toString()}>
                                 {sport.name}
                               </SelectItem>
                             ))
-                          )}
+                          }
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -277,7 +270,7 @@ export default function Registration() {
                       <FormLabel className="text-slate-700">Membership Type</FormLabel>
                       <Select
                         onValueChange={field.onChange}
-                        defaultValue={field.value}
+                        value={field.value || ""}
                       >
                         <FormControl>
                           <SelectTrigger className="border-slate-200 focus-visible:ring-primary-500">
@@ -285,15 +278,9 @@ export default function Registration() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="standard">
-                            Standard (1 Sport)
-                          </SelectItem>
-                          <SelectItem value="premium">
-                            Premium (3 Sports)
-                          </SelectItem>
-                          <SelectItem value="elite">
-                            Elite (All Sports)
-                          </SelectItem>
+                          <SelectItem value="standard">Standard (1 Sport)</SelectItem>
+                          <SelectItem value="premium">Premium (3 Sports)</SelectItem>
+                          <SelectItem value="elite">Elite (All Sports)</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
@@ -361,48 +348,43 @@ export default function Registration() {
               </div>
 
               <div className="mt-6 space-y-4">
-                <FormField
-                  control={form.control}
-                  name="termsAccepted"
-                  render={({ field }) => (
-                    <FormItem className="relative">
-                      <div className="flex flex-row items-start space-x-3 space-y-0">
-                        <FormControl>
-                          <Checkbox
-                            checked={field.value}
-                            onCheckedChange={(checked) => field.onChange(checked)}
-                            id="terms"
-                            className="border-slate-300 data-[state=checked]:bg-primary-500 data-[state=checked]:border-primary-500 relative z-10"
-                          />
-                        </FormControl>
-                        <div className="space-y-1 leading-none">
-                          <FormLabel className="text-slate-700 cursor-pointer" htmlFor="terms">
-                            I agree to the terms and conditions
-                          </FormLabel>
-                        </div>
-                      </div>
-                      <FormMessage className="mt-1" />
-                    </FormItem>
-                  )}
-                />
+                <div className="flex items-center space-x-2">
+                  <Checkbox 
+                    id="terms" 
+                    checked={form.getValues().termsAccepted}
+                    onCheckedChange={(checked) => {
+                      form.setValue('termsAccepted', checked === true);
+                    }}
+                    className="border-slate-300"
+                  />
+                  <label
+                    htmlFor="terms"
+                    className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 text-slate-700 cursor-pointer"
+                  >
+                    I agree to the terms and conditions
+                  </label>
+                </div>
+                {form.formState.errors.termsAccepted && (
+                  <p className="text-sm font-medium text-destructive">
+                    {form.formState.errors.termsAccepted.message?.toString() || "You must accept the terms and conditions"}
+                  </p>
+                )}
 
-                <div className="flex flex-col space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4">
-                  <GradientButton
+                <div className="flex flex-col space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4 pt-4">
+                  <Button
                     type="submit"
                     disabled={registerMutation.isPending}
-                    gradientFrom="from-primary-500"
-                    gradientTo="to-primary-700"
-                    className="text-white font-semibold px-6 py-2 text-lg"
+                    className="bg-primary-600 hover:bg-primary-700 text-white font-semibold px-6 py-5 text-lg h-auto"
                   >
                     {registerMutation.isPending
                       ? "Registering..."
                       : "Register Student"}
-                  </GradientButton>
+                  </Button>
                   <Button
                     type="button"
                     variant="outline"
                     onClick={handleClearForm}
-                    className="border-slate-200 hover:bg-slate-50"
+                    className="border-slate-200 hover:bg-slate-50 px-6 py-5 text-lg h-auto"
                   >
                     Clear Form
                   </Button>
