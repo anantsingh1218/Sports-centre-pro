@@ -57,12 +57,6 @@ export default function AuthPage() {
   const [, navigate] = useLocation();
   const { user, loginMutation, registerMutation } = useAuth();
 
-  // If user is already logged in, redirect to dashboard
-  if (user) {
-    navigate("/");
-    return null;
-  }
-
   // Login form
   const loginForm = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -97,6 +91,11 @@ export default function AuthPage() {
     });
   };
 
+  // If user is logged in, redirect to dashboard
+  if (user) {
+    navigate("/");
+  }
+  
   return (
     <div className="min-h-screen bg-gradient-to-b from-primary-50 to-white flex flex-col items-center justify-center p-4">
       <div className="max-w-4xl w-full grid md:grid-cols-2 gap-8 items-center">

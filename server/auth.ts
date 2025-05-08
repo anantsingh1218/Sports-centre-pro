@@ -18,10 +18,28 @@ async function hashPassword(password: string) {
 }
 
 async function comparePasswords(supplied: string, stored: string) {
-  const [hashed, salt] = stored.split(".");
-  const hashedBuf = Buffer.from(hashed, "hex");
-  const suppliedBuf = (await scryptAsync(supplied, salt, 64)) as Buffer;
-  return timingSafeEqual(hashedBuf, suppliedBuf);
+  try {
+    // Check if stored password is in the expected format
+    if (!stored || !stored.includes('.')) {
+      console.error('Invalid password format');
+      return false;
+    }
+    
+    const [hashed, salt] = stored.split(".");
+    
+    // Validate both parts exist
+    if (!hashed || !salt) {
+      console.error('Invalid password format: missing hash or salt');
+      return false;
+    }
+    
+    const hashedBuf = Buffer.from(hashed, "hex");
+    const suppliedBuf = (await scryptAsync(supplied, salt, 64)) as Buffer;
+    return timingSafeEqual(hashedBuf, suppliedBuf);
+  } catch (error) {
+    console.error('Error comparing passwords:', error);
+    return false;
+  }
 }
 
 async function getUserByUsername(username: string) {
