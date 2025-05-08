@@ -1,55 +1,34 @@
-import React, { useState } from "react";
-import { useLocation } from "wouter";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import React, { useState, useEffect } from "react";
 import { z } from "zod";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useLocation } from "wouter";
+import { Lock, LogIn, User, UserPlus } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/components/ui/tabs";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Lock, Mail, User, LogIn, UserPlus } from "lucide-react";
 
-// Login form validation schema
+// Form schemas
 const loginSchema = z.object({
   username: z.string().min(3, "Username must be at least 3 characters"),
   password: z.string().min(6, "Password must be at least 6 characters"),
-  rememberMe: z.boolean().default(false).optional(),
+  rememberMe: z.boolean().default(false),
 });
 
-type LoginFormValues = z.infer<typeof loginSchema>;
-
-// Registration form validation schema
 const registrationSchema = z.object({
   username: z.string().min(3, "Username must be at least 3 characters"),
   password: z.string().min(6, "Password must be at least 6 characters"),
-  confirmPassword: z.string().min(6, "Password must be at least 6 characters"),
+  confirmPassword: z.string(),
 }).refine((data) => data.password === data.confirmPassword, {
   message: "Passwords do not match",
   path: ["confirmPassword"],
 });
 
+type LoginFormValues = z.infer<typeof loginSchema>;
 type RegistrationFormValues = z.infer<typeof registrationSchema>;
 
 export default function AuthPage() {
@@ -77,6 +56,7 @@ export default function AuthPage() {
     },
   });
 
+  // Handle login form submission
   const handleLogin = (data: LoginFormValues) => {
     loginMutation.mutate({
       username: data.username,
@@ -84,6 +64,7 @@ export default function AuthPage() {
     });
   };
 
+  // Handle registration form submission  
   const handleRegister = (data: RegistrationFormValues) => {
     registerMutation.mutate({
       username: data.username,
@@ -91,11 +72,14 @@ export default function AuthPage() {
     });
   };
 
-  // If user is logged in, redirect to dashboard
-  if (user) {
-    navigate("/");
-  }
-  
+  // Use useEffect for redirection after login
+  useEffect(() => {
+    if (user) {
+      navigate("/");
+    }
+  }, [user, navigate]);
+
+  // Auth page content
   return (
     <div className="min-h-screen bg-gradient-to-b from-primary-50 to-white flex flex-col items-center justify-center p-4">
       <div className="max-w-4xl w-full grid md:grid-cols-2 gap-8 items-center">
@@ -344,7 +328,7 @@ export default function AuthPage() {
                               <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                               <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                             </svg>
-                            Creating Account...
+                            Signing up...
                           </>
                         ) : (
                           <>
