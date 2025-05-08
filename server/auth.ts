@@ -7,6 +7,7 @@ import { promisify } from "util";
 import { db } from "@db";
 import { users } from "@shared/schema";
 import { eq } from "drizzle-orm";
+import { getSessionConfig } from "./storage-session";
 
 const scryptAsync = promisify(scrypt);
 
@@ -56,17 +57,8 @@ declare global {
 }
 
 export function setupAuth(app: Express) {
-  // Configure session
-  const sessionSettings: session.SessionOptions = {
-    secret: process.env.SESSION_SECRET || "your-secret-key",
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      maxAge: 7 * 24 * 60 * 60 * 1000, // 1 week
-    },
-  };
+  // Use session config
+  const sessionSettings = getSessionConfig();
 
   app.use(session(sessionSettings));
   app.use(passport.initialize());
@@ -135,12 +127,12 @@ export function setupAuth(app: Express) {
   });
 
   app.post("/api/login", (req, res, next) => {
-    passport.authenticate("local", (err, user, info) => {
+    passport.authenticate("local", (err: any, user: any, info: any) => {
       if (err) return next(err);
       if (!user) {
         return res.status(401).json({ message: info?.message || "Login failed" });
       }
-      req.login(user, (err) => {
+      req.login(user, (err: any) => {
         if (err) return next(err);
         return res.json(user);
       });
