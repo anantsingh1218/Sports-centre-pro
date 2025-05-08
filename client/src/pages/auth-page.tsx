@@ -1,11 +1,8 @@
 import React, { useState } from "react";
 import { useLocation } from "wouter";
-import { useMutation } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { useToast } from "@/hooks/use-toast";
-import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useAuth } from "@/hooks/use-auth";
 import {
   Card,
@@ -58,7 +55,6 @@ type RegistrationFormValues = z.infer<typeof registrationSchema>;
 export default function AuthPage() {
   const [activeTab, setActiveTab] = useState<"login" | "register">("login");
   const [, navigate] = useLocation();
-  const { toast } = useToast();
   const { user, loginMutation, registerMutation } = useAuth();
 
   // If user is already logged in, redirect to dashboard
