@@ -2,6 +2,8 @@ import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
+import { AuthProvider } from "@/hooks/use-auth";
+import { ProtectedRoute } from "./lib/protected-route";
 import Dashboard from "@/pages/dashboard";
 import Registration from "@/pages/registration-fixed";
 import Students from "@/pages/students";
@@ -11,23 +13,25 @@ import Sports from "@/pages/sports";
 import Attendance from "@/pages/attendance";
 import Payments from "@/pages/payments";
 import Settings from "@/pages/settings";
+import AuthPage from "@/pages/auth-page";
 import NotFound from "@/pages/not-found";
 
 function Router() {
   return (
     <Switch>
-      {/* Main pages */}
-      <Route path="/" component={Dashboard} />
-      <Route path="/registration" component={Registration} />
-      <Route path="/students" component={Students} />
-      <Route path="/students/:id" component={StudentDetail} />
-      <Route path="/students/edit/:id" component={StudentEdit} />
-      <Route path="/sports" component={Sports} />
-      <Route path="/attendance" component={Attendance} />
+      {/* Auth page - public */}
+      <Route path="/auth" component={AuthPage} />
       
-      {/* Implemented pages */}
-      <Route path="/payments" component={Payments} />
-      <Route path="/settings" component={Settings} />
+      {/* Protected routes */}
+      <ProtectedRoute path="/" component={Dashboard} />
+      <ProtectedRoute path="/registration" component={Registration} />
+      <ProtectedRoute path="/students" component={Students} />
+      <ProtectedRoute path="/students/:id" component={StudentDetail} />
+      <ProtectedRoute path="/students/edit/:id" component={StudentEdit} />
+      <ProtectedRoute path="/sports" component={Sports} />
+      <ProtectedRoute path="/attendance" component={Attendance} />
+      <ProtectedRoute path="/payments" component={Payments} />
+      <ProtectedRoute path="/settings" component={Settings} />
       
       {/* Fallback to 404 */}
       <Route component={NotFound} />
@@ -38,8 +42,10 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <Router />
-      <Toaster />
+      <AuthProvider>
+        <Router />
+        <Toaster />
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

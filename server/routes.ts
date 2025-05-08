@@ -3,8 +3,12 @@ import { createServer, type Server } from "http";
 import { z } from "zod";
 import * as storage from "./storage";
 import * as schema from "@shared/schema";
+import { setupAuth } from "./auth";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Setup authentication
+  setupAuth(app);
+  
   // API Routes
   const apiPrefix = "/api";
 
