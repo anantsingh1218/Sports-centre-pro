@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useLocation } from "wouter";
-import { Search, UserPlus, Edit, Trash2, Eye } from "lucide-react";
+import { Search, UserPlus, Edit, Trash2, Eye, Download, Filter } from "lucide-react";
 import MainLayout from "@/components/layout/main-layout";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -27,6 +27,14 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Student } from "@shared/schema";
 
 export default function Students() {
@@ -37,9 +45,8 @@ export default function Students() {
   const { toast } = useToast();
 
   // Fetch students data
-  const { data: students, isLoading } = useQuery<Student[]>({
+  const { data: students = [], isLoading } = useQuery<Student[]>({
     queryKey: ["/api/students"],
-    initialData: [],
   });
 
   // Delete student mutation
@@ -96,6 +103,74 @@ export default function Students() {
     }
   };
 
+  // Export students data to CSV
+  const exportToCSV = (data: Student[], fileName: string) => {
+    // Define headers for CSV
+    const headers = [
+      "Student ID",
+      "First Name",
+      "Last Name",
+      "Email",
+      "Phone",
+      "Date of Birth",
+      "Gender",
+      "Guardian Name",
+      "Medical Info",
+      "Registration Date"
+    ];
+    
+    // Format the data
+    const formattedData = data.map(student => [
+      `STU-${student.id.toString().padStart(4, "0")}`,
+      student.firstName,
+      student.lastName,
+      student.email,
+      student.phone,
+      student.dateOfBirth ? format(new Date(student.dateOfBirth), "yyyy-MM-dd") : "",
+      student.gender || "",
+      student.guardianName || "",
+      student.medicalInfo || "",
+      format(new Date(student.createdAt), "yyyy-MM-dd")
+    ]);
+    
+    // Add headers to the beginning
+    const csvData = [headers, ...formattedData];
+    
+    // Convert to CSV string
+    const csvString = csvData
+      .map(row => 
+        row
+          .map(cell => 
+            // Escape quotes and wrap cells with quotes if they contain commas, quotes or newlines
+            typeof cell === 'string' && (cell.includes(',') || cell.includes('"') || cell.includes('\n'))
+              ? `"${cell.replace(/"/g, '""')}"`
+              : cell
+          )
+          .join(',')
+      )
+      .join('\n');
+    
+    // Create blob and download link
+    const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.setAttribute('href', url);
+    link.setAttribute('download', fileName);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  const handleExport = () => {
+    const timestamp = format(new Date(), "yyyy-MM-dd");
+    exportToCSV(filteredStudents, `students-export-${timestamp}.csv`);
+    
+    toast({
+      title: "Export complete",
+      description: "Students data has been exported to CSV.",
+    });
+  };
+
   return (
     <MainLayout title="Students" subtitle="Manage registered students">
       <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
@@ -110,13 +185,32 @@ export default function Students() {
             />
           </div>
         </div>
-        <Button 
-          className="flex items-center" 
-          onClick={handleAddStudent}
-        >
-          <UserPlus className="mr-2 h-4 w-4" />
-          Add New Student
-        </Button>
+        <div className="flex space-x-3">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" className="flex items-center">
+                <Download className="mr-2 h-4 w-4" />
+                Export
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>Export Options</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={handleExport}>
+                <Download className="mr-2 h-4 w-4" />
+                <span>Export to CSV</span>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          
+          <Button 
+            className="flex items-center" 
+            onClick={handleAddStudent}
+          >
+            <UserPlus className="mr-2 h-4 w-4" />
+            Add New Student
+          </Button>
+        </div>
       </div>
 
       <div className="rounded-md border shadow-sm">
