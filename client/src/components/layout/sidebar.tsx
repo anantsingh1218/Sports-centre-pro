@@ -10,7 +10,9 @@ import {
   Settings,
   ChevronLeft,
   ChevronRight,
+  LogOut,
 } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
 import { SidebarContext } from "./main-layout";
 
 const navItems = [
@@ -24,11 +26,20 @@ const navItems = [
 ];
 
 export default function Sidebar() {
-  const [location] = useLocation();
+  const [location, navigate] = useLocation();
   const { collapsed, setCollapsed } = useContext(SidebarContext);
+  const { logoutMutation } = useAuth();
 
   const toggleCollapse = () => {
     setCollapsed(!collapsed);
+  };
+  
+  const handleLogout = () => {
+    logoutMutation.mutate(undefined, {
+      onSuccess: () => {
+        navigate("/auth");
+      }
+    });
   };
 
   return (
@@ -85,6 +96,18 @@ export default function Sidebar() {
                 {!collapsed && <span>{item.label}</span>}
               </Link>
             ))}
+            
+            {/* Logout button */}
+            <button
+              onClick={handleLogout}
+              className={`sidebar-link sidebar-link-inactive w-full text-left mt-8 ${collapsed ? 'justify-center' : ''} group`}
+              title={collapsed ? 'Logout' : ''}
+            >
+              <div className={`${collapsed ? 'mr-0' : 'mr-3'} transition-transform duration-200 transform group-hover:scale-110`}>
+                <LogOut className="sidebar-icon text-red-300" />
+              </div>
+              {!collapsed && <span className="text-red-300">Logout</span>}
+            </button>
           </nav>
         </div>
       </div>

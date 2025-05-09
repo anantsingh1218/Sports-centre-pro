@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Menu, X, Bell } from "lucide-react";
+import { Menu, X, Bell, LogOut } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -16,6 +16,7 @@ import {
   DollarSign,
   Settings,
 } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
 
 const navItems = [
   { path: "/", label: "Dashboard", icon: <LayoutDashboard className="sidebar-icon" /> },
@@ -29,7 +30,17 @@ const navItems = [
 
 export default function MobileNavbar() {
   const [open, setOpen] = useState(false);
-  const [location] = useLocation();
+  const [location, navigate] = useLocation();
+  const { logoutMutation } = useAuth();
+  
+  const handleLogout = () => {
+    logoutMutation.mutate(undefined, {
+      onSuccess: () => {
+        navigate("/auth");
+        setOpen(false);
+      }
+    });
+  };
 
   return (
     <div className="fixed top-0 left-0 right-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 md:hidden">
@@ -65,6 +76,15 @@ export default function MobileNavbar() {
                   {item.label}
                 </Link>
               ))}
+              
+              {/* Logout button */}
+              <button
+                onClick={handleLogout}
+                className="sidebar-link sidebar-link-inactive w-full text-left mt-8 border-t border-purple-800 pt-4"
+              >
+                <LogOut className="sidebar-icon text-red-300" />
+                <span className="text-red-300">Logout</span>
+              </button>
             </nav>
           </SheetContent>
         </Sheet>

@@ -125,10 +125,9 @@ export default function AuthPage() {
 
         {/* Auth cards */}
         <div className="order-1 md:order-2">
-          <Tabs defaultValue="login" value={activeTab} onValueChange={(value) => setActiveTab(value as "login" | "register")}>
-            <TabsList className="grid w-full grid-cols-2 mb-6">
+          <Tabs defaultValue="login" value="login">
+            <TabsList className="grid w-full grid-cols-1 mb-6">
               <TabsTrigger value="login">Login</TabsTrigger>
-              <TabsTrigger value="register">Register</TabsTrigger>
             </TabsList>
 
             <TabsContent value="login">
@@ -228,14 +227,7 @@ export default function AuthPage() {
                 </CardContent>
                 <CardFooter className="bg-slate-50 flex flex-col space-y-2 rounded-b-lg">
                   <div className="text-sm text-slate-500 text-center">
-                    Don't have an account?{" "}
-                    <button
-                      className="text-primary-600 hover:underline font-medium"
-                      onClick={() => setActiveTab("register")}
-                      type="button"
-                    >
-                      Sign Up
-                    </button>
+                    Welcome to the Sports Center Management System
                   </div>
                 </CardFooter>
               </Card>
