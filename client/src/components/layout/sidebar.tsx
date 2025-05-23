@@ -22,7 +22,7 @@ const navItems = [
   { path: "/sports", label: "Sports", icon: <Dumbbell className="sidebar-icon" /> },
   { path: "/attendance", label: "Attendance", icon: <ClipboardCheck className="sidebar-icon" /> },
   { path: "/payments", label: "Payments", icon: <DollarSign className="sidebar-icon" /> },
-  { path: "/settings", label: "Settings", icon: <Settings className="sidebar-icon" /> },
+  {/* path: "/settings", label: "Settings", icon: <Settings className="sidebar-icon" /> */},
 ];
 
 export default function Sidebar() {
