@@ -43,9 +43,9 @@ export default function RegistrationTable({
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "paid":
-        return <Badge variant="success">Paid</Badge>;
+        return <Badge variant="default" className="bg-green-100 text-green-800 border-green-200">Paid</Badge>;
       case "pending":
-        return <Badge variant="warning">Pending</Badge>;
+        return <Badge variant="secondary" className="bg-yellow-100 text-yellow-800 border-yellow-200">Pending</Badge>;
       case "unpaid":
         return <Badge variant="destructive">Unpaid</Badge>;
       default:
