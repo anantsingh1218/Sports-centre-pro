@@ -9,15 +9,8 @@ import {
   Users, 
   Search, 
   Trophy,
-  Medal,
-  Timer,
-  MapPin,
-  Calendar,
-  ChevronDown,
-  Filter,
   BarChart3
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { 
@@ -27,7 +20,7 @@ import {
   SelectTrigger, 
   SelectValue 
 } from "@/components/ui/select";
-import { GradientButton } from "@/components/ui/gradient-button";
+import { Button } from "@/components/ui/button";
 
 export default function Sports() {
   const [, navigate] = useLocation();
@@ -163,14 +156,12 @@ export default function Sports() {
             </SelectContent>
           </Select>
           
-          <GradientButton 
-            gradientFrom="from-purple-500" 
-            gradientTo="to-pink-500"
+          <Button 
             className="flex items-center"
           >
             <Trophy className="mr-2 h-4 w-4" />
             Popular Sports
-          </GradientButton>
+          </Button>
         </div>
       </div>
       

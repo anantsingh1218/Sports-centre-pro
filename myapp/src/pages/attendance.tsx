@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+"use client";
+import  { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
 import MainLayout from "@/components/layout/main-layout";
@@ -21,7 +22,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Calendar } from "@/components/ui/calendar";
 import {
   Dialog,
@@ -30,7 +30,6 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@/components/ui/dialog";
 import {
   Popover,
@@ -43,8 +42,6 @@ import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { 
   CalendarIcon, 
-  ChevronLeft, 
-  ChevronRight, 
   ClipboardList, 
   Search, 
   UserCheck, 
@@ -74,7 +71,7 @@ export default function Attendance() {
   });
   
   // Fetch attendance data for the selected date and sport
-  const { data: attendanceRecords = [], isLoading: isAttendanceLoading } = useQuery<any[]>({
+  const { data: attendanceRecords = []} = useQuery<any[]>({
     queryKey: ["/api/attendance/sport", selectedSport, "date-range", selectedDate],
     enabled: !!selectedSport && !!selectedDate,
     queryFn: async () => {

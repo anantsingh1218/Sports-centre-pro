@@ -85,8 +85,14 @@ export const studentRegistrationSchema = z.object({
   phone: z.string().min(10, "Phone number must be at least 10 digits"),
   dateOfBirth: z.string().min(1, "Date of birth is required"),
   address: z.string().optional(),
+  gender: z.string().optional(),
   emergencyContact: z.string().optional(),
+  startDate: z.string(),
+  guardianName: z.string(),
+  medicalInfo: z.string(),
+  termsAccepted: z.boolean(),
   sportId: z.number().min(1, "Please select a sport"),
+  membershipType: z.string().optional(),
   agreedToTerms: z.boolean().refine(val => val === true, {
     message: "You must agree to the terms and conditions"
   }),

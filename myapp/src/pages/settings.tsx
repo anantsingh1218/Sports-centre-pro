@@ -1,18 +1,16 @@
-import React from "react";
+"use client";
 import MainLayout from "@/components/layout/main-layout";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { GradientButton } from "@/components/ui/gradient-button";
 import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import {
   User,
   Building,
-  Bell,
   Shield,
   CreditCard,
   Mail,
@@ -104,14 +102,12 @@ export default function Settings() {
                 </CardContent>
                 <CardFooter className="justify-end space-x-2">
                   <Button variant="outline">Cancel</Button>
-                  <GradientButton
-                    gradientFrom="from-primary-500"
-                    gradientTo="to-primary-700"
+                  <Button
                     onClick={() => handleSave("general")}
                   >
                     <Save className="mr-2 h-4 w-4" />
                     Save Changes
-                  </GradientButton>
+                  </Button>
                 </CardFooter>
               </Card>
             </TabsContent>
@@ -174,14 +170,12 @@ export default function Settings() {
                 </CardContent>
                 <CardFooter className="justify-end space-x-2">
                   <Button variant="outline">Cancel</Button>
-                  <GradientButton
-                    gradientFrom="from-primary-500"
-                    gradientTo="to-primary-700"
+                  <Button
                     onClick={() => handleSave("profile")}
                   >
                     <Save className="mr-2 h-4 w-4" />
                     Save Profile
-                  </GradientButton>
+                  </Button>
                 </CardFooter>
               </Card>
             </TabsContent>
@@ -271,14 +265,12 @@ export default function Settings() {
                 </CardContent>
                 <CardFooter className="justify-end space-x-2">
                   <Button variant="outline">Cancel</Button>
-                  <GradientButton
-                    gradientFrom="from-primary-500"
-                    gradientTo="to-primary-700"
+                  <Button
                     onClick={() => handleSave("billing")}
                   >
                     <Save className="mr-2 h-4 w-4" />
                     Save Billing Info
-                  </GradientButton>
+                  </Button>
                 </CardFooter>
               </Card>
             </TabsContent>
@@ -357,14 +349,12 @@ export default function Settings() {
                 </CardContent>
                 <CardFooter className="justify-end space-x-2">
                   <Button variant="outline">Reset to Default</Button>
-                  <GradientButton
-                    gradientFrom="from-primary-500"
-                    gradientTo="to-primary-700"
+                  <Button
                     onClick={() => handleSave("notifications")}
                   >
                     <Save className="mr-2 h-4 w-4" />
                     Save Preferences
-                  </GradientButton>
+                  </Button>
                 </CardFooter>
               </Card>
             </TabsContent>
@@ -473,14 +463,12 @@ export default function Settings() {
                 </CardContent>
                 <CardFooter className="justify-end space-x-2">
                   <Button variant="outline">Cancel</Button>
-                  <GradientButton
-                    gradientFrom="from-primary-500"
-                    gradientTo="to-primary-700"
+                  <Button
                     onClick={() => handleSave("security")}
                   >
                     <Save className="mr-2 h-4 w-4" />
                     Save Security Settings
-                  </GradientButton>
+                  </Button>
                 </CardFooter>
               </Card>
             </TabsContent>

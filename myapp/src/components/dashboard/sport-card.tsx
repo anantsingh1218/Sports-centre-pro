@@ -2,7 +2,6 @@ import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { GradientButton } from "@/components/ui/gradient-button";
 import { AspectRatio } from "@/components/ui/aspect-ratio";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
@@ -12,15 +11,10 @@ import {
   Shirt,
   Timer,
   Flame,
-  Star,
   Users,
   Waves,
-  Award,
-  Bookmark,
   BookOpen,
   Droplets,
-  BarChart,
-  MoveHorizontal
 } from "lucide-react";
 
 interface SportCardProps {
@@ -214,15 +208,13 @@ export default function SportCard({
           <span className="text-sm font-medium text-primary-700">
             ₹{monthlyFee}/month
           </span>
-          <GradientButton 
+          <Button 
             size="sm" 
             className="h-8 text-xs" 
-            gradientFrom="from-purple-500" 
-            gradientTo="to-pink-500"
             onClick={() => onViewDetails(id)}
           >
             Enroll Now
-          </GradientButton>
+          </Button>
         </div>
       </CardContent>
     </Card>

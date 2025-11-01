@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+"use client";
+import  { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
 import MainLayout from "@/components/layout/main-layout";
@@ -13,7 +14,6 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { GradientButton } from "@/components/ui/gradient-button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import {
@@ -23,19 +23,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Checkbox } from "@/components/ui/checkbox";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { 
   Search, 
-  Filter, 
   Download, 
   CreditCard, 
   DollarSign, 
   RefreshCcw, 
   Check,
   Loader2,
-  AlertTriangle
 } from "lucide-react";
 
 export default function Payments() {
@@ -80,7 +77,7 @@ export default function Payments() {
         onError: (error) => {
           toast({
             title: "Error processing payment",
-            description: "Failed to mark payment as paid. Please try again.",
+            description:error.message,
             variant: "destructive",
           });
         }
@@ -299,9 +296,7 @@ export default function Payments() {
                         <RefreshCcw className="h-4 w-4 mr-1" />
                         Send Reminder
                       </Button>
-                      <GradientButton
-                        gradientFrom="from-primary-500"
-                        gradientTo="to-primary-700"
+                      <Button
                         size="sm"
                         onClick={() => handlePayment(registration.id)}
                         disabled={updatePaymentStatusMutation.isPending}
@@ -312,7 +307,7 @@ export default function Payments() {
                           <DollarSign className="h-4 w-4 mr-1" />
                         )}
                         {updatePaymentStatusMutation.isPending ? "Processing..." : "Pay Now"}
-                      </GradientButton>
+                      </Button>
                     </CardFooter>
                   </Card>
                 ))

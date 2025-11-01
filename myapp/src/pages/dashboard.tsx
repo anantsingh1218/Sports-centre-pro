@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Link, useLocation } from "wouter";
+import { Link, useNavigate } from "react-router-dom";
 import { 
   User, 
   DollarSign, 
@@ -23,7 +23,7 @@ import {
 import type { Sport } from "../shared/schema";
 
 export default function Dashboard() {
-  const [, navigate] = useLocation();
+  const navigate = useNavigate();
   const [selectedMonth, setSelectedMonth] = useState<string>("All Months");
   const [selectedSport, setSelectedSport] = useState<string>("All Sports");
 
@@ -57,13 +57,20 @@ export default function Dashboard() {
   });
 
   // Fetch registrations with filters
+  const registrationsUrl = (() => {
+    const params = new URLSearchParams();
+    if (selectedMonth !== "All Months") {
+      params.append("month", selectedMonth);
+    }
+    if (selectedSport !== "All Sports") {
+      const sportId = sports.find((s: Sport) => s.name === selectedSport)?.id;
+      if (sportId) params.append("sportId", sportId.toString());
+    }
+    return `/api/registrations${params.toString() ? `?${params.toString()}` : ''}`;
+  })();
+
   const { data: registrations = [], isLoading: registrationsLoading } = useQuery<Registration[]>({
-    queryKey: [
-      "/api/registrations",
-      selectedMonth !== "All Months" ? selectedMonth : undefined,
-      selectedSport !== "All Sports" ? 
-        sports.find((s: Sport) => s.name === selectedSport)?.id : undefined
-    ],
+    queryKey: [registrationsUrl],
   });
 
   const handleViewRegistration = (id: number) => {
@@ -85,93 +92,121 @@ export default function Dashboard() {
     return sport?.count || 0;
   };
 
-  return (
-    <MainLayout
-      title="Dashboard"
-      subtitle="Overview of sports centre statistics and recent activities"
-    >
-      {/* Action buttons */}
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
-        <div></div>
-        <div className="mt-4 md:mt-0 flex space-x-3">
-          <Button asChild className="flex items-center">
-            <Link href="/registration">
-              <UserPlus className="mr-2 h-4 w-4" />
-              New Registration
-            </Link>
-          </Button>
-          <Button variant="outline" className="flex items-center">
-            <Download className="mr-2 h-4 w-4" />
-            Export
-          </Button>
+return (
+  <MainLayout
+    title="Dashboard"
+    subtitle="Overview of sports centre statistics and recent activities"
+  >
+    {/* Action buttons - Futuristic style */}
+    <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
+      <div></div>
+      <div className="mt-4 md:mt-0 flex space-x-4">
+        <Button asChild className="flex items-center relative overflow-hidden bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:via-indigo-500 hover:to-purple-500 shadow-lg hover:shadow-2xl hover:shadow-purple-500/50 transition-all duration-300 transform hover:scale-105 border border-white/20">
+          <Link to="/registration">
+            <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 group-hover:translate-x-[100%]  duration-700"></div>
+            <UserPlus className="mr-2 h-5 w-5 animate-pulse" />
+            <span className="font-semibold tracking-wide">New Registration</span>
+          </Link>
+        </Button>
+        <Button variant="outline" className="flex items-center bg-gradient-to-b from-slate-900 to-slate-800 hover:text-white text-white border-2 border-cyan-400/50 hover:shadow-cyan-400  hover:scale-105">
+          <Download className="mr-2 h-5 w-5" />
+          <span className="font-semibold tracking-wide">Export</span>
+        </Button>
+      </div>
+    </div>
+
+    {/* Stats cards - Futuristic glassmorphism */}
+    <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-8">
+      <div className="group relative transform transition-all duration-500 hover:-translate-y-2 hover:scale-105">
+        <div className="absolute inset-0 bg-gradient-to-r from-primary-400 to-purple-500 rounded-2xl blur opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
+        <div className="relative bg-gradient-to-br from-white/90 to-primary-50/90 backdrop-blur-xl rounded-2xl border border-white/40 shadow-xl">
+          <StatsCard
+            title="Total Students"
+            value={statsLoading ? "Loading..." : stats?.totalStudents || 0}
+            icon={<User className="text-primary-600 h-6 w-6" />}
+            iconBgClass="bg-gradient-to-br from-primary-200 to-primary-300 shadow-lg"
+            iconClass="text-primary-600"
+            changeType="increase"
+            changeValue="12%"
+            changeSuffix="from last month"
+            gradientFrom="from-transparent"
+            gradientTo="to-transparent"
+          />
         </div>
       </div>
-
-      {/* Stats cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 mb-8">
-        <StatsCard
-          title="Total Students"
-          value={statsLoading ? "Loading..." : stats?.totalStudents || 0}
-          icon={<User className="text-primary-700 h-5 w-5" />}
-          iconBgClass="bg-primary-100"
-          iconClass="text-primary-700"
-          changeType="increase"
-          changeValue="12%"
-          changeSuffix="from last month"
-          gradientFrom="from-primary-50"
-          gradientTo="to-white"
-        />
-        <StatsCard
-          title="Active Sports"
-          value={statsLoading ? "Loading..." : stats?.activeSports || 0}
-          icon={<CloudSnow className="text-blue-700 h-5 w-5" />}
-          iconBgClass="bg-blue-100"
-          iconClass="text-blue-700"
-          changeType="increase"
-          changeValue="2"
-          changeSuffix="new this quarter"
-          gradientFrom="from-blue-50"
-          gradientTo="to-white"
-        />
-        <StatsCard
-          title="Revenue (Monthly)"
-          value={statsLoading ? "Loading..." : `₹${stats?.monthlyRevenue || 0}`}
-          icon={<DollarSign className="text-green-700 h-5 w-5" />}
-          iconBgClass="bg-green-100"
-          iconClass="text-green-700"
-          changeType="increase"
-          changeValue="8.3%"
-          changeSuffix="from last month"
-          gradientFrom="from-green-50"
-          gradientTo="to-white"
-        />
-        <StatsCard
-          title="New Registrations"
-          value={statsLoading ? "Loading..." : stats?.newRegistrations || 0}
-          icon={<UserPlus className="text-amber-700 h-5 w-5" />}
-          iconBgClass="bg-amber-100"
-          iconClass="text-amber-700"
-          changeType="decrease"
-          changeValue="4%"
-          changeSuffix="from last month"
-          gradientFrom="from-amber-50"
-          gradientTo="to-white"
-        />
+      <div className="group relative transform transition-all duration-500 hover:-translate-y-2 hover:scale-105">
+        <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-cyan-500 rounded-2xl blur opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
+        <div className="relative bg-gradient-to-br from-white/90 to-blue-50/90 backdrop-blur-xl rounded-2xl border border-white/40 shadow-xl">
+          <StatsCard
+            title="Active Sports"
+            value={statsLoading ? "Loading..." : stats?.activeSports || 0}
+            icon={<CloudSnow className="text-blue-600 h-6 w-6" />}
+            iconBgClass="bg-gradient-to-br from-blue-200 to-cyan-300 shadow-lg"
+            iconClass="text-blue-600"
+            changeType="increase"
+            changeValue="2"
+            changeSuffix="new this quarter"
+            gradientFrom="from-transparent"
+            gradientTo="to-transparent"
+          />
+        </div>
       </div>
+      <div className="group relative transform transition-all duration-500 hover:-translate-y-2 hover:scale-105">
+        <div className="absolute inset-0 bg-gradient-to-r from-emerald-400 to-green-500 rounded-2xl blur opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
+        <div className="relative bg-gradient-to-br from-white/90 to-green-50/90 backdrop-blur-xl rounded-2xl border border-white/40 shadow-xl">
+          <StatsCard
+            title="Revenue (Monthly)"
+            value={statsLoading ? "Loading..." : `₹${stats?.monthlyRevenue || 0}`}
+            icon={<DollarSign className="text-green-600 h-6 w-6" />}
+            iconBgClass="bg-gradient-to-br from-green-200 to-emerald-300 shadow-lg"
+            iconClass="text-green-600"
+            changeType="increase"
+            changeValue="8.3%"
+            changeSuffix="from last month"
+            gradientFrom="from-transparent"
+            gradientTo="to-transparent"
+          />
+        </div>
+      </div>
+      <div className="group relative transform transition-all duration-500 hover:-translate-y-2 hover:scale-105">
+        <div className="absolute inset-0 bg-gradient-to-r from-amber-400 to-orange-500 rounded-2xl blur opacity-30 group-hover:opacity-60 transition-opacity duration-500"></div>
+        <div className="relative bg-gradient-to-br from-white/90 to-amber-50/90 backdrop-blur-xl rounded-2xl border border-white/40 shadow-xl">
+          <StatsCard
+            title="New Registrations"
+            value={statsLoading ? "Loading..." : stats?.newRegistrations || 0}
+            icon={<UserPlus className="text-amber-600 h-6 w-6" />}
+            iconBgClass="bg-gradient-to-br from-amber-200 to-orange-300 shadow-lg"
+            iconClass="text-amber-600"
+            changeType="decrease"
+            changeValue="4%"
+            changeSuffix="from last month"
+            gradientFrom="from-transparent"
+            gradientTo="to-transparent"
+          />
+        </div>
+      </div>
+    </div>
 
-      {/* Registration Overview */}
-      <div className="mb-8">
-        <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
-          <h2 className="text-lg font-semibold text-slate-900">Registration Overview</h2>
-          <div className="flex items-center space-x-2 mt-2 md:mt-0">
+    {/* Registration Overview - Futuristic card with glow */}
+    <div className="mb-8 relative group">
+      <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 via-blue-500/20 to-purple-500/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+      <div className="relative bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 rounded-2xl shadow-2xl border border-cyan-400/30 p-6 backdrop-blur-xl">
+        <div className="flex flex-col md:flex-row md:items-center justify-between mb-6">
+          <div>
+            <h2 className="text-xl font-bold bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent flex items-center gap-2">
+              <div className="h-8 w-1 bg-gradient-to-b from-cyan-400 to-purple-500 rounded-full"></div>
+              Registration Overview
+            </h2>
+          </div>
+          <div className="flex items-center space-x-3 mt-4 md:mt-0">
             <Select 
               onValueChange={(value: string) => setSelectedMonth(value)}
               defaultValue="All Months"
             >
-              <SelectTrigger className="w-[130px]">
+              <SelectTrigger className="w-[130px] bg-slate-800/50 border-slate-600/50 text-slate-200 hover:border-cyan-400/50 hover:bg-slate-700/50 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/20 backdrop-blur-sm">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent className="bg-slate-800 border-slate-700">
                 <SelectItem value="All Months">All Months</SelectItem>
                 <SelectItem value="January">January</SelectItem>
                 <SelectItem value="February">February</SelectItem>
@@ -191,10 +226,10 @@ export default function Dashboard() {
               onValueChange={(value: string) => setSelectedSport(value)}
               defaultValue="All Sports"
             >
-              <SelectTrigger className="w-[140px]">
+              <SelectTrigger className="w-[140px] bg-slate-800/50 border-slate-600/50 text-slate-200 hover:border-cyan-400/50 hover:bg-slate-700/50 transition-all duration-300 hover:shadow-lg hover:shadow-cyan-500/20 backdrop-blur-sm">
                 <SelectValue />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent className="bg-slate-800 border-slate-700">
                 <SelectItem value="All Sports">All Sports</SelectItem>
                 {!sportsLoading && sports?.map((sport: Sport) => (
                   <SelectItem key={sport.id} value={sport.name}>
@@ -207,46 +242,67 @@ export default function Dashboard() {
         </div>
 
         {registrationsLoading ? (
-          <div className="flex justify-center items-center p-8">
-            <p>Loading registrations...</p>
+          <div className="flex justify-center items-center p-12">
+            <div className="relative">
+              <div className="h-16 w-16 border-4 border-cyan-400/30 border-t-cyan-400 rounded-full animate-spin"></div>
+              <p className="text-cyan-400 mt-4 text-sm font-medium">Loading registrations...</p>
+            </div>
           </div>
         ) : (
-          <RegistrationTable
-            registrations={registrations || []}
-            onView={handleViewRegistration}
-            onEdit={handleEditRegistration}
-          />
+          <div className="bg-slate-800/30 rounded-xl p-4 border border-slate-700/50">
+            <RegistrationTable
+              registrations={registrations || []}
+              onView={handleViewRegistration}
+              onEdit={handleEditRegistration}
+            />
+          </div>
         )}
       </div>
+    </div>
 
-      {/* Sport Categories */}
-      <div className="mb-8">
-        <div className="mb-4">
-          <h2 className="text-lg font-semibold text-slate-900">Sport Categories</h2>
-          <p className="text-sm text-slate-500">Current sports offered with registration statistics</p>
+    {/* Sport Categories - Futuristic grid */}
+    <div className="mb-8">
+      <div className="mb-8 flex items-center gap-4">
+        <div className="h-12 w-1.5 bg-gradient-to-b from-cyan-400 via-blue-500 to-purple-600 rounded-full shadow-lg shadow-cyan-500/50"></div>
+        <div>
+          <h2 className="text-2xl font-bold bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">Sport Categories</h2>
+          <p className="text-sm text-slate-400 mt-1 flex items-center gap-2">
+            <span className="inline-block h-1.5 w-1.5 bg-cyan-400 rounded-full animate-pulse"></span>
+            Current sports offered with registration statistics
+          </p>
         </div>
-
-        {sportsLoading || studentsPerSportLoading ? (
-          <div className="flex justify-center items-center p-8">
-            <p>Loading sports...</p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {sports?.map((sport: Sport) => (
-              <SportCard
-                key={sport.id}
-                id={sport.id}
-                name={sport.name}
-                schedule={`${sport.scheduleDays ? sport.scheduleDays : ''} • ${sport.scheduleTime ? sport.scheduleTime : ''}`}
-                imageUrl={sport.imageUrl || ''}
-                studentCount={getSportStudentCount(sport.id)}
-                monthlyFee={sport.monthlyFee}
-                onViewDetails={handleViewSportDetails}
-              />
-            ))}
-          </div>
-        )}
       </div>
-    </MainLayout>
-  );
+
+      {sportsLoading || studentsPerSportLoading ? (
+        <div className="flex justify-center items-center p-16">
+          <div className="relative">
+            <div className="h-20 w-20 border-4 border-purple-400/30 border-t-purple-400 rounded-full animate-spin"></div>
+            <div className="absolute inset-0 h-20 w-20 border-4 border-cyan-400/30 border-b-cyan-400 rounded-full animate-spin" style={{animationDirection: 'reverse', animationDuration: '1.5s'}}></div>
+            <p className="text-cyan-400 mt-6 text-sm font-medium">Loading sports...</p>
+          </div>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          {sports?.map((sport: Sport) => (
+            <div key={sport.id} className="group relative transform transition-all duration-500 hover:-translate-y-3 hover:scale-105">
+              <div className="absolute inset-0 bg-gradient-to-r from-cyan-500 via-blue-500 to-purple-600 rounded-2xl blur-lg opacity-0 group-hover:opacity-50 transition-opacity duration-500"></div>
+              <div className="relative bg-gradient-to-br from-slate-800 to-slate-900 rounded-2xl border border-cyan-400/30 overflow-hidden shadow-xl hover:shadow-2xl hover:shadow-cyan-500/30 transition-all duration-500">
+                <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-cyan-500/10 to-purple-500/10 rounded-full blur-2xl"></div>
+                <SportCard
+                  id={sport.id}
+                  name={sport.name}
+                  schedule={`${sport.scheduleDays ? sport.scheduleDays : ''} • ${sport.scheduleTime ? sport.scheduleTime : ''}`}
+                  imageUrl={sport.imageUrl || ''}
+                  studentCount={getSportStudentCount(sport.id)}
+                  monthlyFee={sport.monthlyFee}
+                  onViewDetails={handleViewSportDetails}
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  </MainLayout>
+);
 }

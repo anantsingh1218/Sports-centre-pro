@@ -1,3 +1,4 @@
+"use client";
 import React from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useLocation, useParams } from "wouter";
@@ -10,9 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Loader2, ArrowLeft, Save } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
-import { studentsInsertSchema } from "../shared/schema";
 import type { Student } from "../shared/schema";
-import { GradientButton } from "@/components/ui/gradient-button";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -334,11 +333,9 @@ export default function StudentEdit() {
               </div>
 
               <div className="flex flex-col space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4">
-                <GradientButton
+                <Button
                   type="submit"
                   disabled={updateMutation.isPending}
-                  gradientFrom="from-primary-500"
-                  gradientTo="to-primary-700"
                   className="text-white font-semibold"
                 >
                   {updateMutation.isPending ? (
@@ -352,7 +349,7 @@ export default function StudentEdit() {
                       Save Changes
                     </>
                   )}
-                </GradientButton>
+                </Button>
                 <Button
                   type="button"
                   variant="outline"

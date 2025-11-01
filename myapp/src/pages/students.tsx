@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useLocation } from "wouter";
-import { Search, UserPlus, Edit, Trash2, Eye, Download, Filter } from "lucide-react";
+import { Search, UserPlus, Edit, Trash2, Eye, Download } from "lucide-react";
 import MainLayout from "@/components/layout/main-layout";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -13,7 +13,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import AvatarWithText from "@/components/ui/avatar-with-text";
 import { format } from "date-fns";
 import { useToast } from "@/hooks/use-toast";
 import { queryClient, apiRequest } from "@/lib/queryClient";
@@ -80,23 +79,23 @@ export default function Students() {
   const handleAddStudent = () => {
     navigate("/registration");
   };
-  
+
   const handleViewStudent = (e: React.MouseEvent, studentId: number) => {
     e.stopPropagation();
     navigate(`/students/${studentId}`);
   };
-  
+
   const handleEditStudent = (e: React.MouseEvent, studentId: number) => {
     e.stopPropagation();
     navigate(`/students/edit/${studentId}`);
   };
-  
+
   const handleDeleteStudent = (e: React.MouseEvent, studentId: number) => {
     e.stopPropagation();
     setStudentToDelete(studentId);
     setIsDeleteDialogOpen(true);
   };
-  
+
   const confirmDelete = () => {
     if (studentToDelete) {
       deleteMutation.mutate(studentToDelete);
@@ -118,7 +117,7 @@ export default function Students() {
       "Medical Info",
       "Registration Date"
     ];
-    
+
     // Format the data
     const formattedData = data.map(student => [
       `STU-${student.id.toString().padStart(4, "0")}`,
@@ -132,15 +131,15 @@ export default function Students() {
       student.medicalInfo || "",
       format(new Date(student.createdAt), "yyyy-MM-dd")
     ]);
-    
+
     // Add headers to the beginning
     const csvData = [headers, ...formattedData];
-    
+
     // Convert to CSV string
     const csvString = csvData
-      .map(row => 
+      .map(row =>
         row
-          .map(cell => 
+          .map(cell =>
             // Escape quotes and wrap cells with quotes if they contain commas, quotes or newlines
             typeof cell === 'string' && (cell.includes(',') || cell.includes('"') || cell.includes('\n'))
               ? `"${cell.replace(/"/g, '""')}"`
@@ -149,7 +148,7 @@ export default function Students() {
           .join(',')
       )
       .join('\n');
-    
+
     // Create blob and download link
     const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -164,7 +163,7 @@ export default function Students() {
   const handleExport = () => {
     const timestamp = format(new Date(), "yyyy-MM-dd");
     exportToCSV(filteredStudents, `students-export-${timestamp}.csv`);
-    
+
     toast({
       title: "Export complete",
       description: "Students data has been exported to CSV.",
@@ -176,7 +175,7 @@ export default function Students() {
       <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
         <div className="flex w-full md:w-auto mb-4 md:mb-0">
           <div className="relative w-full md:w-80">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+            <Search className="absolute left-2.5 top-2.5 h-4 w-4" />
             <Input
               placeholder="Search students..."
               className="pl-8"
@@ -188,7 +187,7 @@ export default function Students() {
         <div className="flex space-x-3">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button variant="outline" className="flex items-center">
+              <Button className="flex items-center text-white bg-transparent hover:text-white hover:bg-slate-800/50 border border-slate-700/50">
                 <Download className="mr-2 h-4 w-4" />
                 Export
               </Button>
@@ -202,9 +201,9 @@ export default function Students() {
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-          
-          <Button 
-            className="flex items-center" 
+
+          <Button
+            className="flex items-center"
             onClick={handleAddStudent}
           >
             <UserPlus className="mr-2 h-4 w-4" />
@@ -250,10 +249,9 @@ export default function Students() {
                   >
                     <TableCell>STU-{student.id.toString().padStart(4, "0")}</TableCell>
                     <TableCell>
-                      <AvatarWithText
-                        name={`${student.firstName} ${student.lastName}`}
-                        avatarSize="sm"
-                      />
+                      <h3>
+                        {`${student.firstName} ${student.lastName}`}
+                      </h3>
                     </TableCell>
                     <TableCell>{student.email}</TableCell>
                     <TableCell>{student.phone}</TableCell>

@@ -1,8 +1,7 @@
-import React, { useState } from "react";
+"use client";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { useLocation } from "wouter";
 import { studentRegistrationSchema, type StudentRegistrationForm, type Sport } from "../shared/schema";
 import { useToast } from "@/hooks/use-toast";
 import MainLayout from "@/components/layout/main-layout";
@@ -51,7 +50,6 @@ import { apiRequest, queryClient } from "@/lib/queryClient";
 
 export default function RegistrationFixed() {
   const { toast } = useToast();
-  const [, navigate] = useLocation();
   
   // Extract sportId from the URL
   const sportIdFromUrl = window.location.search.includes("sportId=") 
@@ -71,7 +69,7 @@ export default function RegistrationFixed() {
       email: "",
       phone: "",
       dateOfBirth: "",
-      gender: undefined,
+      gender: "",
       sportId: sportIdFromUrl ? parseInt(sportIdFromUrl) : undefined,
       membershipType: undefined,
       startDate: new Date().toISOString().split("T")[0],

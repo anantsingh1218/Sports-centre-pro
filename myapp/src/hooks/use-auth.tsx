@@ -1,10 +1,9 @@
-import { createContext, ReactNode, useContext } from "react";
+import { createContext, type ReactNode, useContext } from "react";
 import {
   useQuery,
   useMutation,
-  UseMutationResult,
+  type UseMutationResult,
 } from "@tanstack/react-query";
-import { insertUserSchema } from "../shared/schema";
 import type { User as SelectUser, InsertUser } from "../shared/schema";
 import { getQueryFn, apiRequest, queryClient } from "../lib/queryClient";
 import { useToast } from "@/hooks/use-toast";

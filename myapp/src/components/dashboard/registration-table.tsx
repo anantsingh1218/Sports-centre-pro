@@ -1,4 +1,4 @@
-import React from "react";
+"use client";
 import {
   Table,
   TableBody,
@@ -10,7 +10,6 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Eye, Pencil } from "lucide-react";
-import AvatarWithText from "@/components/ui/avatar-with-text";
 import { format } from "date-fns";
 
 export type Registration = {
@@ -79,11 +78,8 @@ export default function RegistrationTable({
                 <TableRow key={registration.id}>
                   <TableCell>{index + 1}</TableCell>
                   <TableCell>
-                    <AvatarWithText
-                      name={`${registration.student.firstName} ${registration.student.lastName}`}
-                      subtitle={`ID: STU-${registration.student.id.toString().padStart(4, '0')}`}
-                      avatarSize="sm"
-                    />
+                    <h3>{`${registration.student.firstName} ${registration.student.lastName}`}</h3>
+                    <div>{`ID: STU-${registration.student.id.toString().padStart(4, '0')}`}</div>
                   </TableCell>
                   <TableCell>{registration.sport.name}</TableCell>
                   <TableCell>
